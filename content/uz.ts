@@ -64,6 +64,52 @@ export const uz: Kontent = {
       ],
     },
   },
+  imkoniyatlar: {
+    sarlavha: 'Mahsulot qamrovi',
+    izoh: "Suratlar mahsulot interfeysidan. Ma'lumotlar namunaviy.",
+    kartochkalar: [
+      {
+        sarlavha: 'Bron va kalendar',
+        matn:
+          "Kunlik panjara, ko'chirish, bekor qilish, o'yin natijasi, " +
+          'takrorlanuvchi seriya.',
+        surat: '04-kalendar.png',
+        suratAlt: 'Kunlik bronlar panjarasi',
+      },
+      {
+        sarlavha: 'Stadion va narx',
+        matn:
+          'Ish vaqti, foto, vaqtincha yopish, bazaviy va tungi tarif, ' +
+          'arxivlash.',
+        surat: '10-stadion-narxlar-k.png',
+        suratAlt: 'Stadion narx qoidalari',
+      },
+      {
+        sarlavha: 'Kassa va smena',
+        matn: "Naqd / karta / o'tkazma, qaytarish, ochiq smena, kassa farqi.",
+        surat: '13-smena-k.png',
+        suratAlt: 'Ochiq smena va kassa hisobi',
+      },
+      {
+        sarlavha: 'Hisobot',
+        matn: 'Tushum, bandlik, bekor qilish, xodim ishi. CSV eksport.',
+        surat: '14-hisobot-tushum.png',
+        suratAlt: 'Tushum hisoboti grafigi',
+      },
+      {
+        sarlavha: 'Jamoa va rollar',
+        matn: "Xodim qo'shish, rol, stadionga biriktirish, hisobni bloklash.",
+        surat: '21-xodimlar.png',
+        suratAlt: 'Xodimlar va rollari',
+      },
+      {
+        sarlavha: 'Audit jurnali',
+        matn: "Har bir o'zgarish yozuvda: kim, qachon, nimani o'zgartirdi.",
+        surat: '20-audit-k.png',
+        suratAlt: 'Audit jurnali yozuvlari',
+      },
+    ],
+  },
   komissiya: {
     sarlavha: 'Biz komissiya olmaymiz',
     matn:
@@ -74,5 +120,62 @@ export const uz: Kontent = {
     formula:
       "Biz sizning mijozingizni o'zimizga olmaymiz va bronlardan foiz " +
       'ushlamaymiz. Biz sizning ichki ishingizni yuritamiz.',
+  },
+  rollar: {
+    sarlavha: 'Kim nima qila oladi',
+    izoh:
+      "Qaror lavozim nomiga emas, ruxsatga qarab. Ekranda ko'rinadigan " +
+      "tugma ishlaydi; ruxsat yo'q bo'lsa tugma umuman chiqmaydi.",
+    rollar: [
+      {
+        nom: 'Direktor — tashkilot egasi',
+        qamrov: 'Barcha stadionlar, barcha pul, barcha xodim.',
+        bandlar: [
+          'Tashkilot sozlamasi, obuna holati, kassa farqi chegarasi.',
+          "Menejer va administrator qo'shadi, rolini o'zgartiradi, bloklaydi.",
+          'Stadion ochadi, arxivlaydi, ish vaqti va narx qoidasini belgilaydi.',
+          "Chegirma, o'tmishdagi bron, to'lov qaytarish.",
+          'Tushum, bandlik, qarzdor, xodim hisoboti. Audit jurnali. CSV.',
+        ],
+      },
+      {
+        nom: 'Menejer — operatsiya rahbari',
+        qamrov: "Kunlik ish va stadionlar. Moliyaviy yig'ma va audit yo'q.",
+        bandlar: [
+          "Administrator qo'shadi va stadionga biriktiradi.",
+          'Stadion ochadi, arxivlaydi, ish vaqti, narx, chegirma.',
+          "Bron, seriya, to'lov, qaytarish, qora ro'yxat — to'liq.",
+          'Bandlik, qarzdorlar, bekor qilish hisoboti. Eksport.',
+        ],
+        qilaOlmaydi:
+          'Tashkilot sozlamasi, tushum va xodim hisoboti, audit, boshqa ' +
+          'menejer yoki direktor.',
+      },
+      {
+        nom: 'Administrator — maydon operatori',
+        qamrov:
+          "Faqat o'ziga biriktirilgan stadionlar. Boshqa maydon umuman " +
+          "ko'rinmaydi.",
+        bandlar: [
+          "Bron yaratadi, ko'chiradi, bekor qiladi; to'lov qabul qiladi.",
+          "Mijoz kartochkasi, o'z smenasi, qarzdorlar ro'yxati.",
+          "Stadion profili, foto, vaqtincha yopish. Narxni ko'radi.",
+        ],
+        qilaOlmaydi:
+          "Narx o'zgartirish, chegirma, to'lov qaytarish, o'tmishdagi " +
+          'bron, xodimlar, audit, tushum, boshqa odamning smenasi.',
+      },
+      {
+        nom: 'Platforma xodimi — StreetSport jamoasi',
+        qamrov:
+          'Mijozning bronlari, kassasi va tushumiga kira olmaydi. Bu ataylab.',
+        bandlar: [
+          'Yangi tashkilot ochadi, birinchi direktor va vaqtinchalik parol beradi.',
+          'Obuna muddati, bloklash va blokdan chiqarish.',
+          "Barcha tashkilot va stadionlar katalogini ko'radi (faqat o'qish).",
+        ],
+      },
+    ],
+    qilaOlmaydiYorligi: 'Qila olmaydi:',
   },
 };

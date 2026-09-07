@@ -3,7 +3,9 @@ import { tilMi } from '@/lib/til';
 import { Panel } from '@/komponentlar/Panel';
 import { Sarlavha } from '@/komponentlar/bloklar/Sarlavha';
 import { Muammo } from '@/komponentlar/bloklar/Muammo';
+import { Imkoniyatlar } from '@/komponentlar/bloklar/Imkoniyatlar';
 import { Komissiya } from '@/komponentlar/bloklar/Komissiya';
+import { Rollar } from '@/komponentlar/bloklar/Rollar';
 
 export default async function Sahifa({
   params,
@@ -19,7 +21,9 @@ export default async function Sahifa({
       <main>
         <Sarlavha lang={lang} />
         <Muammo lang={lang} />
+        <Imkoniyatlar lang={lang} />
         <Komissiya lang={lang} />
+        <Rollar lang={lang} />
       </main>
     </>
   );

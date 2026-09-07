@@ -6,6 +6,26 @@ export type KichikKartochka = {
   izoh: string;
 };
 
+export type ImkoniyatKartochkasi = {
+  sarlavha: string;
+  matn: string;
+  /** `public/ekranlar/` ichidagi fayl nomi. */
+  surat: string;
+  suratAlt: string;
+};
+
+export type Rol = {
+  nom: string;
+  /** Rol nimani ko'radi: "Barcha stadionlar, barcha pul". */
+  qamrov: string;
+  bandlar: string[];
+  /**
+   * Chegara. Platforma xodimida bu maydon yo'q — u mijoz ishiga
+   * umuman kirmaydi va buni `qamrov` aytadi.
+   */
+  qilaOlmaydi?: string;
+};
+
 /**
  * Saytdagi HAR BIR matnning yagona manbasi.
  *
@@ -48,9 +68,29 @@ export type Kontent = {
     hozir: { sarlavha: string; bandlar: string[] };
     yechim: { sarlavha: string; bandlar: string[] };
   };
+  imkoniyatlar: {
+    sarlavha: string;
+    izoh: string;
+    /** Aynan oltita: uch ustunga ikki qator bo'lib joylashadi. */
+    kartochkalar: [
+      ImkoniyatKartochkasi,
+      ImkoniyatKartochkasi,
+      ImkoniyatKartochkasi,
+      ImkoniyatKartochkasi,
+      ImkoniyatKartochkasi,
+      ImkoniyatKartochkasi,
+    ];
+  };
   komissiya: {
     sarlavha: string;
     matn: string;
     formula: string;
+  };
+  rollar: {
+    sarlavha: string;
+    izoh: string;
+    /** Aynan to'rtta — tizimdagi rollar soni. */
+    rollar: [Rol, Rol, Rol, Rol];
+    qilaOlmaydiYorligi: string;
   };
 };
