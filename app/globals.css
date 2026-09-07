@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+/*
+ * Brend qiymatlari — YAGONA manba. Adminkadagi
+ * `src/shared/theme/tokens.ts` dan ko'chirildi; ikkalasi bir xil
+ * Figma faylidan keladi.
+ *
+ * `@theme` Tailwind 4 ning e'lon shakli: bu yerdagi har bir
+ * o'zgaruvchi avtomatik ravishda `bg-fon`, `text-brend` kabi
+ * sinflarga aylanadi.
+ */
+@theme {
+  --color-fon: #130726;
+  --color-fon-karta: #1b0c36;
+  --color-chegara: #2d1a53;
+  --color-brend: #5a00db;
+  /* Faqat MATN uchun: brend binafshasi quyuq fonda o'qilmaydi. */
+  --color-brend-yorug: #974cff;
+  --color-matn: #ffffff;
+  --color-matn-songan: #a18fc3;
+  /* Kiritish maydoni foni — fon-kartadan bir pog'ona yorug'roq. */
+  --color-fon-input: #2c1c48;
+  /* Forma xatosi. Boshqa hech qayerda ishlatilmaydi. */
+  --color-xato: #fb2c36;
+
+  --radius-karta: 20px;
+  --radius-tugma: 32px;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-fon);
+  color: var(--color-matn);
+}
+
+/* Harakatni kamaytirishni so'ragan foydalanuvchi uchun. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

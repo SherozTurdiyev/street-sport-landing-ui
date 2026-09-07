@@ -1,0 +1,6 @@
+# Hujjatlar qo'lda tekislangan: satr uzunligi va jadvallar ataylab
+# shunday. Prettier ularni qayta o'rab, diff'ni o'qib bo'lmas qiladi.
+docs
+.next
+node_modules
+package-lock.json
