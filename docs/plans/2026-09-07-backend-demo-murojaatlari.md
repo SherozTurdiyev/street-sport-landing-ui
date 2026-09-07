@@ -79,7 +79,7 @@ Ajratilgan holda faylning o'zi kim uchun ekanini aytib turadi.
 - Beradi: `DemoRequestsService.create(dto: CreateDemoRequestDto, ip: string | null): Promise<void>`
   va `POST /api/v1/public/demo-requests` → `201 { ok: true }`.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `test/e2e/demo-requests-public.e2e-spec.ts`:
 
@@ -173,7 +173,7 @@ describe('POST /api/v1/public/demo-requests', () => {
 });
 ```
 
-- [ ] **Qadam 2: Test yiqilishini tekshirish**
+- [x] **Qadam 2: Test yiqilishini tekshirish**
 
 Ishga tushiring:
 `npx jest --config ./test/jest-e2e.json demo-requests-public`
@@ -181,7 +181,7 @@ Ishga tushiring:
 Kutilgan natija: FAIL — `ctx.prisma.demoRequest` mavjud emas va
 endpoint 404 qaytaradi.
 
-- [ ] **Qadam 3: Prisma modelini qo'shish**
+- [x] **Qadam 3: Prisma modelini qo'shish**
 
 `prisma/schema.prisma` oxiriga:
 
@@ -228,7 +228,7 @@ Migratsiyani yarating:
 npx prisma migrate dev --name demo_requests
 ```
 
-- [ ] **Qadam 4: DTO yozish**
+- [x] **Qadam 4: DTO yozish**
 
 `src/demo-requests/dto/create-demo-request.dto.ts`:
 
@@ -278,7 +278,7 @@ export class CreateDemoRequestDto {
 }
 ```
 
-- [ ] **Qadam 5: Servis yozish**
+- [x] **Qadam 5: Servis yozish**
 
 `src/demo-requests/demo-requests.service.ts`:
 
@@ -317,7 +317,7 @@ export class DemoRequestsService {
 }
 ```
 
-- [ ] **Qadam 6: Kontroller yozish**
+- [x] **Qadam 6: Kontroller yozish**
 
 `src/demo-requests/public-demo-requests.controller.ts`:
 
@@ -378,20 +378,20 @@ export class DemoRequestsModule {}
 import { DemoRequestsModule } from './demo-requests/demo-requests.module';
 ```
 
-- [ ] **Qadam 7: Test o'tishini tekshirish**
+- [x] **Qadam 7: Test o'tishini tekshirish**
 
 Ishga tushiring:
 `npx jest --config ./test/jest-e2e.json demo-requests-public`
 
 Kutilgan natija: 5 ta test ham PASS.
 
-- [ ] **Qadam 8: To'liq tekshiruv**
+- [x] **Qadam 8: To'liq tekshiruv**
 
 ```bash
 npm run lint && npm run build && npx jest
 ```
 
-- [ ] **Qadam 9: Kommit**
+- [x] **Qadam 9: Kommit**
 
 ```bash
 git add prisma/schema.prisma prisma/migrations src/demo-requests src/app.module.ts test/e2e/demo-requests-public.e2e-spec.ts
@@ -428,7 +428,7 @@ EOF
 - Beradi: o'zgarish yo'q — imzo bir xil qoladi, faqat xatti-harakat
   qo'shiladi.
 
-- [ ] **Qadam 1: Yiqiladigan testlarni yozish**
+- [x] **Qadam 1: Yiqiladigan testlarni yozish**
 
 `test/e2e/demo-requests-public.e2e-spec.ts` faylidagi `describe` ichiga
 qo'shing:
@@ -501,7 +501,7 @@ qo'shing:
   });
 ```
 
-- [ ] **Qadam 2: Test yiqilishini tekshirish**
+- [x] **Qadam 2: Test yiqilishini tekshirish**
 
 Ishga tushiring:
 `npx jest --config ./test/jest-e2e.json demo-requests-public`
@@ -510,7 +510,7 @@ Kutilgan natija: `honeypot to'ldirilgan...` testi 400 bilan yiqiladi
 (`website` noma'lum maydon), takror testlari esa 2 ta yozuv topib
 yiqiladi.
 
-- [ ] **Qadam 3: Honeypot maydonini DTO ga qo'shish**
+- [x] **Qadam 3: Honeypot maydonini DTO ga qo'shish**
 
 `src/demo-requests/dto/create-demo-request.dto.ts` ichiga, oxirgi maydon
 sifatida:
@@ -532,7 +532,7 @@ sifatida:
   website?: string;
 ```
 
-- [ ] **Qadam 4: Servisga honeypot va takror tekshiruvini qo'shish**
+- [x] **Qadam 4: Servisga honeypot va takror tekshiruvini qo'shish**
 
 `src/demo-requests/demo-requests.service.ts` dagi `create` ni
 almashtiring:
@@ -572,7 +572,7 @@ const TAKROR_ORALIGI_MS = 24 * 60 * 60 * 1000;
   }
 ```
 
-- [ ] **Qadam 5: Chastota cheklovini qo'shish**
+- [x] **Qadam 5: Chastota cheklovini qo'shish**
 
 `src/config/env.schema.ts` da `LOGIN_LOCK_MINUTES` qatoridan keyin:
 
@@ -617,20 +617,20 @@ Va `create` metodiga dekorator qo'shing, `@Public()` dan keyin:
 DEMO_REQUEST_RATE_LIMIT=5
 ```
 
-- [ ] **Qadam 6: Test o'tishini tekshirish**
+- [x] **Qadam 6: Test o'tishini tekshirish**
 
 Ishga tushiring:
 `npx jest --config ./test/jest-e2e.json demo-requests-public`
 
 Kutilgan natija: 10 ta test ham PASS.
 
-- [ ] **Qadam 7: To'liq tekshiruv**
+- [x] **Qadam 7: To'liq tekshiruv**
 
 ```bash
 npm run lint && npm run build && npx jest
 ```
 
-- [ ] **Qadam 8: Kommit**
+- [x] **Qadam 8: Kommit**
 
 ```bash
 git add src/demo-requests src/config/env.schema.ts .env.example .env.production.example test/e2e/demo-requests-public.e2e-spec.ts
@@ -678,7 +678,7 @@ EOF
   `DemoRequestsService.list(dto: ListDemoRequestsDto): Promise<Paginated<DemoRequestView>>`
   va `DemoRequestsService.update(id: string, dto: UpdateDemoRequestDto): Promise<DemoRequestView>`.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `test/e2e/demo-requests-platform.e2e-spec.ts`:
 
@@ -822,14 +822,14 @@ describe('Platforma — demo murojaatlari', () => {
 });
 ```
 
-- [ ] **Qadam 2: Test yiqilishini tekshirish**
+- [x] **Qadam 2: Test yiqilishini tekshirish**
 
 Ishga tushiring:
 `npx jest --config ./test/jest-e2e.json demo-requests-platform`
 
 Kutilgan natija: FAIL — endpoint'lar mavjud emas, 404 qaytadi.
 
-- [ ] **Qadam 3: Xato kodini qo'shish**
+- [x] **Qadam 3: Xato kodini qo'shish**
 
 `src/common/errors/error-codes.ts` da `ERROR_CODES` ichiga, tashkilot
 bo'limidan keyin:
@@ -844,7 +844,7 @@ Va shu faylning pastidagi HTTP kodlari jadvaliga:
   DEMO_REQUEST_NOT_FOUND: 404,
 ```
 
-- [ ] **Qadam 4: DTO larni yozish**
+- [x] **Qadam 4: DTO larni yozish**
 
 `src/demo-requests/dto/list-demo-requests.dto.ts`:
 
@@ -883,7 +883,7 @@ export class UpdateDemoRequestDto {
 }
 ```
 
-- [ ] **Qadam 5: Servisga ro'yxat va yangilashni qo'shish**
+- [x] **Qadam 5: Servisga ro'yxat va yangilashni qo'shish**
 
 `src/demo-requests/demo-requests.service.ts` ga import qo'shing:
 
@@ -981,7 +981,7 @@ Sinf ichiga ikkita metod:
   }
 ```
 
-- [ ] **Qadam 6: Platforma kontrollerini yozish**
+- [x] **Qadam 6: Platforma kontrollerini yozish**
 
 `src/demo-requests/platform-demo-requests.controller.ts`:
 
@@ -1038,20 +1038,20 @@ yangilang:
 
 va yuqoriga import qo'shing.
 
-- [ ] **Qadam 7: Test o'tishini tekshirish**
+- [x] **Qadam 7: Test o'tishini tekshirish**
 
 Ishga tushiring:
 `npx jest --config ./test/jest-e2e.json demo-requests-platform`
 
 Kutilgan natija: 6 ta test ham PASS.
 
-- [ ] **Qadam 8: To'liq tekshiruv**
+- [x] **Qadam 8: To'liq tekshiruv**
 
 ```bash
 npm run lint && npm run build && npx jest && npm run test:e2e
 ```
 
-- [ ] **Qadam 9: Kommit**
+- [x] **Qadam 9: Kommit**
 
 ```bash
 git add src/demo-requests src/common/errors/error-codes.ts test/e2e/demo-requests-platform.e2e-spec.ts
@@ -1080,7 +1080,7 @@ EOF
 **Fayllar:**
 - O'zgartirish: `docs/API.md`
 
-- [ ] **Qadam 1: API hujjatini yangilash**
+- [x] **Qadam 1: API hujjatini yangilash**
 
 `docs/API.md` da §14 (`Xizmat holati`) dan KEYIN, §15 (`Xato kodlari`)
 dan oldin yangi bo'lim qo'shing.
@@ -1122,7 +1122,7 @@ lekin javob baribir muvaffaqiyatli bo'ladi.
 avtomatik yoziladi.
 ```
 
-- [ ] **Qadam 2: Kommit**
+- [x] **Qadam 2: Kommit**
 
 ```bash
 git add docs/API.md
