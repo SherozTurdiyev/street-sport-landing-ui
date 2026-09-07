@@ -16,7 +16,7 @@ describe('TilAlmashtirgich', () => {
     expect(havola).toHaveAttribute('hreflang', 'ru');
   });
 
-  it('yo`lning qolgan qismini saqlaydi', () => {
+  it('yo’lning qolgan qismini saqlaydi', () => {
     // Keyingi bosqichda ochiq bron sayti shu loyihada davom etadi va
     // yo'llar chuqurlashadi. Faqat birinchi segment almashishi kerak.
     render(<TilAlmashtirgich lang="uz" yol="/uz/stadionlar/5" />);

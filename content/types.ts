@@ -1,3 +1,11 @@
+export type KichikKartochka = {
+  /** Ustidagi kichik yozuv: "Kim uchun". */
+  yorliq: string;
+  /** Yirik javob: "Stadion egalari". */
+  qiymat: string;
+  izoh: string;
+};
+
 /**
  * Saytdagi HAR BIR matnning yagona manbasi.
  *
@@ -24,5 +32,25 @@ export type Kontent = {
     demoTugma: string;
     kirish: string;
     boshqaTilNomi: string;
+  };
+  sarlavha: {
+    yorliq: string;
+    sarlavha: string;
+    tavsif: string;
+    tugma: string;
+    belgi: string;
+    /** Aynan uchta: birinchi ekranda uch ustunga joylashadi. */
+    kartochkalar: [KichikKartochka, KichikKartochka, KichikKartochka];
+    suratAlt: string;
+  };
+  muammo: {
+    sarlavha: string;
+    hozir: { sarlavha: string; bandlar: string[] };
+    yechim: { sarlavha: string; bandlar: string[] };
+  };
+  komissiya: {
+    sarlavha: string;
+    matn: string;
+    formula: string;
   };
 };

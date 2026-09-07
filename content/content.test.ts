@@ -24,11 +24,11 @@ function bosqSatrlar(qiymat: unknown, yol: string[] = []): string[] {
 }
 
 describe('kontent', () => {
-  it.each(TILLAR)('%s da bo`sh matn yo`q', (lang) => {
+  it.each(TILLAR)('%s da bo’sh matn yo’q', (lang) => {
     expect(bosqSatrlar(kontent(lang))).toEqual([]);
   });
 
-  it('har bir til o`z tilida yozilgan', () => {
+  it('har bir til o’z tilida yozilgan', () => {
     // Nusxa-joylashtirishda ruscha fayl o'zbekcha qolib ketishi mumkin
     // va TypeScript buni ko'rmaydi. Kirill harfi eng arzon belgi.
     expect(kontent('ru').meta.title).toMatch(/[А-Яа-я]/);
