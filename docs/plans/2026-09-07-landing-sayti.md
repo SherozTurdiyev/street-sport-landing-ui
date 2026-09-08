@@ -119,7 +119,7 @@ komponent qidirish qiyinlashadi.
   `tilMi(x: string): x is Lang` — keyingi hamma vazifa shulardan
   foydalanadi.
 
-- [ ] **Qadam 1: Loyihani qurish**
+- [x] **Qadam 1: Loyihani qurish**
 
 Interaktiv sehrgar ATAYLAB ishlatilmaydi — u o'z tuzilmasini
 (`src/`, ESLint, misol sahifalar) majburlaydi va biz keyin uni
@@ -151,7 +151,7 @@ npm pkg set scripts.test="vitest run"
 npm pkg set scripts.format="prettier --write ."
 ```
 
-- [ ] **Qadam 2: Sozlama fayllari**
+- [x] **Qadam 2: Sozlama fayllari**
 
 `tsconfig.json`:
 
@@ -269,7 +269,7 @@ next-env.d.ts
 .env*.local
 ```
 
-- [ ] **Qadam 3: Yiqiladigan testni yozish**
+- [x] **Qadam 3: Yiqiladigan testni yozish**
 
 `lib/til.test.ts`:
 
@@ -298,13 +298,13 @@ describe('til', () => {
 });
 ```
 
-- [ ] **Qadam 4: Test yiqilishini tekshirish**
+- [x] **Qadam 4: Test yiqilishini tekshirish**
 
 Ishga tushiring: `npx vitest run lib/til.test.ts`
 
 Kutilgan natija: FAIL — `Failed to resolve import "./til"`.
 
-- [ ] **Qadam 5: Minimal implementatsiya**
+- [x] **Qadam 5: Minimal implementatsiya**
 
 `lib/til.ts`:
 
@@ -326,13 +326,13 @@ export function boshqaTil(l: Lang): Lang {
 }
 ```
 
-- [ ] **Qadam 6: Test o'tishini tekshirish**
+- [x] **Qadam 6: Test o'tishini tekshirish**
 
 Ishga tushiring: `npx vitest run lib/til.test.ts`
 
 Kutilgan natija: 3 ta test PASS.
 
-- [ ] **Qadam 7: Uslub va ildiz sahifa**
+- [x] **Qadam 7: Uslub va ildiz sahifa**
 
 `app/globals.css`:
 
@@ -430,7 +430,7 @@ export default function Ildiz() {
 }
 ```
 
-- [ ] **Qadam 8: Tekshiruv**
+- [x] **Qadam 8: Tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
@@ -439,7 +439,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 `npm run dev` va `http://localhost:3000` — `/uz` ga yo'naltirilishi
 kerak (hozircha 404 beradi, `[lang]` marshruti 2-vazifada keladi).
 
-- [ ] **Qadam 9: Kommit**
+- [x] **Qadam 9: Kommit**
 
 ```bash
 git add -A
@@ -478,7 +478,7 @@ EOF
   (`content/index.ts`); `<Bolim id sarlavha>` va `<Panel lang>`
   komponentlari.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `content/content.test.ts`:
 
@@ -556,13 +556,13 @@ describe('TilAlmashtirgich', () => {
 });
 ```
 
-- [ ] **Qadam 2: Test yiqilishini tekshirish**
+- [x] **Qadam 2: Test yiqilishini tekshirish**
 
 Ishga tushiring: `npx vitest run content komponentlar`
 
 Kutilgan natija: FAIL — modullar topilmaydi.
 
-- [ ] **Qadam 3: Kontent tipini yozish**
+- [x] **Qadam 3: Kontent tipini yozish**
 
 `content/types.ts`:
 
@@ -661,7 +661,7 @@ export function kontent(lang: Lang): Kontent {
 export type { Kontent };
 ```
 
-- [ ] **Qadam 4: Til almashtirgich va panel**
+- [x] **Qadam 4: Til almashtirgich va panel**
 
 `komponentlar/TilAlmashtirgich.tsx`:
 
@@ -792,7 +792,7 @@ export function Bolim({
 }
 ```
 
-- [ ] **Qadam 5: Marshrutlar**
+- [x] **Qadam 5: Marshrutlar**
 
 `app/[lang]/layout.tsx`:
 
@@ -866,20 +866,20 @@ export default async function Sahifa({
 }
 ```
 
-- [ ] **Qadam 6: Logotipni ko'chirish**
+- [x] **Qadam 6: Logotipni ko'chirish**
 
 ```bash
 mkdir -p public
 cp ../sotuv-materiallari/ekranlar/logo.png public/logo.png
 ```
 
-- [ ] **Qadam 7: Test o'tishini tekshirish**
+- [x] **Qadam 7: Test o'tishini tekshirish**
 
 Ishga tushiring: `npx vitest run`
 
 Kutilgan natija: 4 ta yangi test PASS (jami 7).
 
-- [ ] **Qadam 8: Tekshiruv**
+- [x] **Qadam 8: Tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
@@ -891,7 +891,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 - Til tugmasi bosilganda ikkinchi tilga o'tadi
 - `/en` — 404
 
-- [ ] **Qadam 9: Kommit**
+- [x] **Qadam 9: Kommit**
 
 ```bash
 git add -A
@@ -936,7 +936,7 @@ keyin farq.** Narx hali ko'rsatilmaydi.
 **Manba:** taqdimotning 1 va 2-sahifasi. Matn noldan yozilmaydi —
 qayta joylashtiriladi.
 
-- [ ] **Qadam 1: Suratlarni ko'chirish**
+- [x] **Qadam 1: Suratlarni ko'chirish**
 
 ```bash
 mkdir -p public/ekranlar
@@ -945,7 +945,7 @@ rm -f public/ekranlar/logo.png   # logo allaqachon public/ da
 ls public/ekranlar | wc -l       # 35 bo'lishi kerak
 ```
 
-- [ ] **Qadam 2: Yiqiladigan testni yozish**
+- [x] **Qadam 2: Yiqiladigan testni yozish**
 
 `komponentlar/bloklar/bloklar.test.tsx`:
 
@@ -1008,13 +1008,13 @@ describe('Komissiya bloki', () => {
 });
 ```
 
-- [ ] **Qadam 3: Test yiqilishini tekshirish**
+- [x] **Qadam 3: Test yiqilishini tekshirish**
 
 Ishga tushiring: `npx vitest run bloklar`
 
 Kutilgan natija: FAIL — komponentlar mavjud emas.
 
-- [ ] **Qadam 4: Kontent tipini kengaytirish**
+- [x] **Qadam 4: Kontent tipini kengaytirish**
 
 `content/types.ts` ga `panel` dan keyin qo'shing:
 
@@ -1053,7 +1053,7 @@ export type KichikKartochka = {
 };
 ```
 
-- [ ] **Qadam 5: O'zbekcha matn**
+- [x] **Qadam 5: O'zbekcha matn**
 
 `content/uz.ts` ga qo'shing (taqdimot 1 va 2-sahifa):
 
@@ -1122,7 +1122,7 @@ export type KichikKartochka = {
   },
 ```
 
-- [ ] **Qadam 6: Ruscha matn**
+- [x] **Qadam 6: Ruscha matn**
 
 `content/ru.ts` ga qo'shing:
 
@@ -1191,7 +1191,7 @@ export type KichikKartochka = {
   },
 ```
 
-- [ ] **Qadam 7: Komponentlarni yozish**
+- [x] **Qadam 7: Komponentlarni yozish**
 
 `komponentlar/Kartochka.tsx`:
 
@@ -1347,7 +1347,7 @@ export function Komissiya({ lang }: { lang: Lang }) {
 }
 ```
 
-- [ ] **Qadam 8: Sahifaga ulash**
+- [x] **Qadam 8: Sahifaga ulash**
 
 `app/[lang]/page.tsx` dagi `<main>` ni yangilang:
 
@@ -1367,13 +1367,13 @@ import { Muammo } from '@/komponentlar/bloklar/Muammo';
 import { Komissiya } from '@/komponentlar/bloklar/Komissiya';
 ```
 
-- [ ] **Qadam 9: Test o'tishini tekshirish**
+- [x] **Qadam 9: Test o'tishini tekshirish**
 
 Ishga tushiring: `npx vitest run`
 
 Kutilgan natija: 6 ta yangi test PASS (jami 13).
 
-- [ ] **Qadam 10: Tekshiruv**
+- [x] **Qadam 10: Tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
@@ -1382,7 +1382,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 `npm run dev` da 390px kenglikda ham tekshiring: gorizontal aylanish
 bo'lmasligi kerak.
 
-- [ ] **Qadam 11: Kommit**
+- [x] **Qadam 11: Kommit**
 
 ```bash
 git add -A
@@ -1421,7 +1421,7 @@ EOF
 16-sahifasi ("Rollar: kim nima qila oladi"). Suratlar
 `public/ekranlar/` da (3-vazifada ko'chirilgan).
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `komponentlar/bloklar/bloklar.test.tsx` oxiriga qo'shing va yuqoridagi
 import ro'yxatini yangilang:
@@ -1482,13 +1482,13 @@ import { Imkoniyatlar } from './Imkoniyatlar';
 import { Rollar } from './Rollar';
 ```
 
-- [ ] **Qadam 2: Test yiqilishini tekshirish**
+- [x] **Qadam 2: Test yiqilishini tekshirish**
 
 Ishga tushiring: `npx vitest run bloklar`
 
 Kutilgan natija: FAIL — `Imkoniyatlar` va `Rollar` topilmaydi.
 
-- [ ] **Qadam 3: Kontent tipini kengaytirish**
+- [x] **Qadam 3: Kontent tipini kengaytirish**
 
 `content/types.ts` ga qo'shing:
 
@@ -1537,7 +1537,7 @@ va `Kontent` ichiga:
   };
 ```
 
-- [ ] **Qadam 4: O'zbekcha matn**
+- [x] **Qadam 4: O'zbekcha matn**
 
 `content/uz.ts` ga qo'shing:
 
@@ -1649,7 +1649,7 @@ va `Kontent` ichiga:
   },
 ```
 
-- [ ] **Qadam 5: Ruscha matn**
+- [x] **Qadam 5: Ruscha matn**
 
 `content/ru.ts` ga qo'shing:
 
@@ -1760,7 +1760,7 @@ va `Kontent` ichiga:
   },
 ```
 
-- [ ] **Qadam 6: Komponentlarni yozish**
+- [x] **Qadam 6: Komponentlarni yozish**
 
 `komponentlar/bloklar/Imkoniyatlar.tsx`:
 
@@ -1859,7 +1859,7 @@ export function Rollar({ lang }: { lang: Lang }) {
 }
 ```
 
-- [ ] **Qadam 7: Sahifaga ulash**
+- [x] **Qadam 7: Sahifaga ulash**
 
 `app/[lang]/page.tsx` da tartib: `Sarlavha`, `Muammo`,
 `Imkoniyatlar`, `Komissiya`, `Rollar`.
@@ -1879,13 +1879,13 @@ Ya'ni `<main>` shunday bo'ladi:
 Imkoniyatlar komissiyadan OLDIN: mijoz avval mahsulotni ko'radi,
 keyin "nega marketplace emas" degan javobni oladi.
 
-- [ ] **Qadam 8: Test o'tishini tekshirish**
+- [x] **Qadam 8: Test o'tishini tekshirish**
 
 Ishga tushiring: `npx vitest run`
 
 Kutilgan natija: 6 ta yangi test PASS (jami 19).
 
-- [ ] **Qadam 9: Tekshiruv**
+- [x] **Qadam 9: Tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
@@ -1894,7 +1894,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 `npm run dev` da: oltita kartochka suratlari yuklanishi va
 kartochkalar bir xil bo'yda bo'lishi kerak.
 
-- [ ] **Qadam 10: Kommit**
+- [x] **Qadam 10: Kommit**
 
 ```bash
 git add -A
@@ -1951,7 +1951,7 @@ tarifning eng yuqori nuqtasida** hisoblaydi va nechta stadionda
 ekanini yonida yozadi. Natija: raqamlar o'zaro mos, qo'lda
 yozilmaydi va tarif o'zgarsa o'zi yangilanadi.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `lib/narx.test.ts`:
 
@@ -2008,13 +2008,13 @@ describe('oylikNarx', () => {
 });
 ```
 
-- [ ] **Qadam 2: Test yiqilishini tekshirish**
+- [x] **Qadam 2: Test yiqilishini tekshirish**
 
 Ishga tushiring: `npx vitest run lib/narx`
 
 Kutilgan natija: FAIL — `./narx` topilmaydi.
 
-- [ ] **Qadam 3: Narx modulini yozish**
+- [x] **Qadam 3: Narx modulini yozish**
 
 `lib/narx.ts`:
 
@@ -2088,13 +2088,13 @@ export function sonFormat(son: number, lang: Lang): string {
 }
 ```
 
-- [ ] **Qadam 4: Test o'tishini tekshirish**
+- [x] **Qadam 4: Test o'tishini tekshirish**
 
 Ishga tushiring: `npx vitest run lib/narx`
 
 Kutilgan natija: 7 ta test PASS.
 
-- [ ] **Qadam 5: Blok testlarini yozish**
+- [x] **Qadam 5: Blok testlarini yozish**
 
 `komponentlar/bloklar/bloklar.test.tsx` oxiriga:
 
@@ -2160,7 +2160,7 @@ import { Ishonch } from './Ishonch';
 import { Qadamlar } from './Qadamlar';
 ```
 
-- [ ] **Qadam 6: Kontent tipini kengaytirish**
+- [x] **Qadam 6: Kontent tipini kengaytirish**
 
 `content/types.ts` ga:
 
@@ -2213,7 +2213,7 @@ va `Kontent` ichiga:
   };
 ```
 
-- [ ] **Qadam 7: O'zbekcha matn**
+- [x] **Qadam 7: O'zbekcha matn**
 
 ```ts
   narx: {
@@ -2294,7 +2294,7 @@ va `Kontent` ichiga:
   },
 ```
 
-- [ ] **Qadam 8: Ruscha matn**
+- [x] **Qadam 8: Ruscha matn**
 
 ```ts
   narx: {
@@ -2371,7 +2371,7 @@ va `Kontent` ichiga:
   },
 ```
 
-- [ ] **Qadam 9: Komponentlarni yozish**
+- [x] **Qadam 9: Komponentlarni yozish**
 
 `komponentlar/bloklar/Narx.tsx`:
 
@@ -2533,18 +2533,18 @@ export function Qadamlar({ lang }: { lang: Lang }) {
 }
 ```
 
-- [ ] **Qadam 10: Sahifaga ulash**
+- [x] **Qadam 10: Sahifaga ulash**
 
 `<main>` tartibi: `Sarlavha`, `Muammo`, `Imkoniyatlar`, `Komissiya`,
 `Rollar`, `Narx`, `Ishonch`, `Qadamlar`.
 
-- [ ] **Qadam 11: Test o'tishini tekshirish**
+- [x] **Qadam 11: Test o'tishini tekshirish**
 
 Ishga tushiring: `npx vitest run`
 
 Kutilgan natija: 14 ta yangi test PASS (jami 33).
 
-- [ ] **Qadam 12: Tekshiruv**
+- [x] **Qadam 12: Tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
@@ -2552,7 +2552,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 390px kenglikda narx jadvali sahifani emas, o'zini suradi.
 
-- [ ] **Qadam 13: Kommit**
+- [x] **Qadam 13: Kommit**
 
 ```bash
 git add -A
@@ -2603,7 +2603,7 @@ Sabab: proksi bo'lsa backend hamma so'rovni bitta IP dan ko'rardi va
 daqiqasiga 5 ta cheklovi butun sayt uchun umumiy bo'lib qolardi —
 bitta odam qolganlarni bloklab qo'yardi.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `komponentlar/bloklar/DemoFormasi.test.tsx`:
 
@@ -2761,13 +2761,13 @@ describe('DemoFormasi', () => {
 });
 ```
 
-- [ ] **Qadam 2: Test yiqilishini tekshirish**
+- [x] **Qadam 2: Test yiqilishini tekshirish**
 
 Ishga tushiring: `npx vitest run DemoFormasi`
 
 Kutilgan natija: FAIL — komponent mavjud emas.
 
-- [ ] **Qadam 3: Muhit o'zgaruvchisi**
+- [x] **Qadam 3: Muhit o'zgaruvchisi**
 
 `.env.example`:
 
@@ -2793,7 +2793,7 @@ CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 
 Bu `street-sport-back-api` omborida alohida kommit.
 
-- [ ] **Qadam 4: API modulini yozish**
+- [x] **Qadam 4: API modulini yozish**
 
 `lib/api.ts`:
 
@@ -2833,7 +2833,7 @@ export async function demoYuborish(malumot: DemoMalumot): Promise<void> {
 }
 ```
 
-- [ ] **Qadam 5: Kontent tipini kengaytirish**
+- [x] **Qadam 5: Kontent tipini kengaytirish**
 
 ```ts
 export type FormaMaydoni = {
@@ -2864,7 +2864,7 @@ export type FormaMaydoni = {
   };
 ```
 
-- [ ] **Qadam 6: O'zbekcha matn**
+- [x] **Qadam 6: O'zbekcha matn**
 
 ```ts
   forma: {
@@ -2900,7 +2900,7 @@ export type FormaMaydoni = {
   },
 ```
 
-- [ ] **Qadam 7: Ruscha matn**
+- [x] **Qadam 7: Ruscha matn**
 
 ```ts
   forma: {
@@ -2936,7 +2936,7 @@ export type FormaMaydoni = {
   },
 ```
 
-- [ ] **Qadam 8: Formani yozish**
+- [x] **Qadam 8: Formani yozish**
 
 `komponentlar/bloklar/DemoFormasi.tsx`:
 
@@ -3176,18 +3176,18 @@ function Maydon({
 }
 ```
 
-- [ ] **Qadam 9: Sahifaga ulash**
+- [x] **Qadam 9: Sahifaga ulash**
 
 `<main>` oxiriga `<DemoFormasi lang={lang} />` qo'shing —
 `Qadamlar` dan keyin.
 
-- [ ] **Qadam 10: Test o'tishini tekshirish**
+- [x] **Qadam 10: Test o'tishini tekshirish**
 
 Ishga tushiring: `npx vitest run`
 
 Kutilgan natija: 7 ta yangi test PASS (jami 40).
 
-- [ ] **Qadam 11: Jonli tekshiruv**
+- [x] **Qadam 11: Jonli tekshiruv**
 
 Backend ishlab turgan bo'lishi kerak:
 
@@ -3207,13 +3207,13 @@ Yozuv ko'rinishi kerak. Keyin xuddi shu raqam bilan yana yuboring —
 javob muvaffaqiyatli bo'ladi, lekin ikkinchi qator paydo
 bo'lmasligi kerak (24 soatlik takror himoyasi).
 
-- [ ] **Qadam 12: Tekshiruv**
+- [x] **Qadam 12: Tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-- [ ] **Qadam 13: Kommit**
+- [x] **Qadam 13: Kommit**
 
 ```bash
 git add -A
@@ -3254,7 +3254,7 @@ EOF
 - Beradi: `SAYT_MANZILI`, `toliqManzil(yol)` (`lib/sayt.ts`);
   `Kontent['pastki']`.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `lib/sayt.test.ts`:
 
@@ -3324,13 +3324,13 @@ describe('Pastki', () => {
 });
 ```
 
-- [ ] **Qadam 2: Test yiqilishini tekshirish**
+- [x] **Qadam 2: Test yiqilishini tekshirish**
 
 Ishga tushiring: `npx vitest run sayt pastki`
 
 Kutilgan natija: FAIL — modullar topilmaydi.
 
-- [ ] **Qadam 3: Sayt manzili moduli**
+- [x] **Qadam 3: Sayt manzili moduli**
 
 `lib/sayt.ts`:
 
@@ -3361,7 +3361,7 @@ export function toliqManzil(yol: string): string {
 NEXT_PUBLIC_SAYT_URL=https://streetsport.uz
 ```
 
-- [ ] **Qadam 4: Kontent tipini kengaytirish**
+- [x] **Qadam 4: Kontent tipini kengaytirish**
 
 ```ts
   pastki: {
@@ -3378,7 +3378,7 @@ NEXT_PUBLIC_SAYT_URL=https://streetsport.uz
   };
 ```
 
-- [ ] **Qadam 5: O'zbekcha matn**
+- [x] **Qadam 5: O'zbekcha matn**
 
 ```ts
   pastki: {
@@ -3402,7 +3402,7 @@ NEXT_PUBLIC_SAYT_URL=https://streetsport.uz
   },
 ```
 
-- [ ] **Qadam 6: Ruscha matn**
+- [x] **Qadam 6: Ruscha matn**
 
 ```ts
   pastki: {
@@ -3426,7 +3426,7 @@ NEXT_PUBLIC_SAYT_URL=https://streetsport.uz
   },
 ```
 
-- [ ] **Qadam 7: Pastki qismni yozish**
+- [x] **Qadam 7: Pastki qismni yozish**
 
 `komponentlar/bloklar/Pastki.tsx`:
 
@@ -3511,7 +3511,7 @@ export function Pastki({ lang }: { lang: Lang }) {
 }
 ```
 
-- [ ] **Qadam 8: Qidiruv tizimi uchun**
+- [x] **Qadam 8: Qidiruv tizimi uchun**
 
 `app/sitemap.ts`:
 
@@ -3590,17 +3590,17 @@ va importlarni to'ldiring:
 import { saytManzili, toliqManzil } from '@/lib/sayt';
 ```
 
-- [ ] **Qadam 9: Sahifaga ulash**
+- [x] **Qadam 9: Sahifaga ulash**
 
 `app/[lang]/page.tsx` da `</main>` dan keyin `<Pastki lang={lang} />`.
 
-- [ ] **Qadam 10: Test o'tishini tekshirish**
+- [x] **Qadam 10: Test o'tishini tekshirish**
 
 Ishga tushiring: `npx vitest run`
 
 Kutilgan natija: 7 ta yangi test PASS (jami 47).
 
-- [ ] **Qadam 11: Tekshiruv**
+- [x] **Qadam 11: Tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
@@ -3611,7 +3611,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 - `http://localhost:3000/robots.txt` — sitemap havolasi
 - Sahifa manbasida `hreflang="ru"` va `og:image`
 
-- [ ] **Qadam 12: Kommit**
+- [x] **Qadam 12: Kommit**
 
 ```bash
 git add -A
@@ -3646,7 +3646,7 @@ EOF
 uch bosqich, `node:20-alpine`, root bo'lmagan foydalanuvchi,
 HEALTHCHECK. Ops tomonida ikkala xizmat bir xil ko'rinishi kerak.
 
-- [ ] **Qadam 1: `.dockerignore`**
+- [x] **Qadam 1: `.dockerignore`**
 
 ```
 node_modules
@@ -3657,7 +3657,7 @@ docs
 README.md
 ```
 
-- [ ] **Qadam 2: `Dockerfile`**
+- [x] **Qadam 2: `Dockerfile`**
 
 ```dockerfile
 # 1-bosqich: bog'liqliklar
@@ -3702,7 +3702,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
 CMD ["node", "server.js"]
 ```
 
-- [ ] **Qadam 3: `docker-compose.prod.yml`**
+- [x] **Qadam 3: `docker-compose.prod.yml`**
 
 ```yaml
 services:
@@ -3718,7 +3718,7 @@ services:
       - '127.0.0.1:3000:3000'
 ```
 
-- [ ] **Qadam 4: Konteynerni sinash**
+- [x] **Qadam 4: Konteynerni sinash**
 
 ```bash
 docker build \
@@ -3749,7 +3749,7 @@ docker rm -f landing-sinov
 
 Agar `0` chiqsa, `ARG` build paytida uzatilmagan — qayta quring.
 
-- [ ] **Qadam 5: `README.md`**
+- [x] **Qadam 5: `README.md`**
 
 ```markdown
 # StreetSport landing
@@ -3804,13 +3804,13 @@ docker compose -f docker-compose.prod.yml up -d --build
 o'zgarsa konteynerni qayta qurish kerak.
 ```
 
-- [ ] **Qadam 6: Tekshiruv**
+- [x] **Qadam 6: Tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-- [ ] **Qadam 7: Kommit**
+- [x] **Qadam 7: Kommit**
 
 ```bash
 git add -A
