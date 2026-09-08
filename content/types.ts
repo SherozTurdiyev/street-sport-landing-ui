@@ -145,6 +145,18 @@ export type Kontent = {
     keyingiSarlavha: string;
     qadamlar: string[];
   };
+  pastki: {
+    tavsif: string;
+    aloqaSarlavha: string;
+    telefon: string;
+    telegram: string;
+    manzil: string;
+    tashkilot: string;
+    havolalarSarlavha: string;
+    havolalar: { yorliq: string; langar: string }[];
+    kirish: string;
+    huquq: string;
+  };
   forma: {
     sarlavha: string;
     izoh: string;

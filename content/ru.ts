@@ -258,6 +258,25 @@ export const ru: Kontent = {
       'Расширение на сеть: второе поле, менеджер, отчёты.',
     ],
   },
+  pastki: {
+    tavsif:
+      'Система управления стадионом: брони, касса, смены, сотрудники ' +
+      'и отчёты в одной панели.',
+    aloqaSarlavha: 'Контакты',
+    telefon: '+998 93 954 21 11',
+    telegram: '@streetsportadmin',
+    manzil: 'г. Ташкент, Учтепинский район, МФЙ Найман',
+    tashkilot: 'ООО StreetSport',
+    havolalarSarlavha: 'Разделы',
+    havolalar: [
+      { yorliq: 'Что входит в продукт', langar: '#imkoniyatlar' },
+      { yorliq: 'Кто что может', langar: '#rollar' },
+      { yorliq: 'Цена', langar: '#narx' },
+      { yorliq: 'Запросить демо', langar: '#demo' },
+    ],
+    kirish: 'Войти в систему',
+    huquq: 'Все права защищены.',
+  },
   forma: {
     sarlavha: 'Запросить демо',
     izoh:

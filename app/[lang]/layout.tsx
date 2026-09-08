@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { TILLAR, tilMi, type Lang } from '@/lib/til';
 import { kontent } from '@/content';
+import { saytManzili, toliqManzil } from '@/lib/sayt';
 
 export function generateStaticParams() {
   return TILLAR.map((lang) => ({ lang }));
@@ -20,7 +21,33 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!tilMi(lang)) return {};
   const t = kontent(lang).meta;
-  return { title: t.title, description: t.description };
+
+  return {
+    metadataBase: new URL(saytManzili()),
+    title: t.title,
+    description: t.description,
+    alternates: {
+      canonical: toliqManzil(`/${lang}`),
+      // `hreflang` usiz Google ikki tilni ikki xil sayt deb ko'radi
+      // va bittasini "nusxa" deb tushirib yuborishi mumkin.
+      languages: {
+        uz: toliqManzil('/uz'),
+        ru: toliqManzil('/ru'),
+        'x-default': toliqManzil('/uz'),
+      },
+    },
+    openGraph: {
+      type: 'website',
+      siteName: 'StreetSport',
+      locale: lang === 'ru' ? 'ru_RU' : 'uz_UZ',
+      title: t.title,
+      description: t.description,
+      url: toliqManzil(`/${lang}`),
+      // Telegram va WhatsApp da havola shu surat bilan ko'rinadi —
+      // sotuvda havola aynan shu ikkisi orqali tarqaladi.
+      images: [{ url: '/ekranlar/04-kalendar.png', width: 2880, height: 1800 }],
+    },
+  };
 }
 
 export default async function TilLayout({

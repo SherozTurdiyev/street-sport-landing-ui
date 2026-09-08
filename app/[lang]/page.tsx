@@ -10,6 +10,7 @@ import { Narx } from '@/komponentlar/bloklar/Narx';
 import { Ishonch } from '@/komponentlar/bloklar/Ishonch';
 import { Qadamlar } from '@/komponentlar/bloklar/Qadamlar';
 import { DemoFormasi } from '@/komponentlar/bloklar/DemoFormasi';
+import { Pastki } from '@/komponentlar/bloklar/Pastki';
 
 export default async function Sahifa({
   params,
@@ -33,6 +34,7 @@ export default async function Sahifa({
         <Qadamlar lang={lang} />
         <DemoFormasi lang={lang} />
       </main>
+      <Pastki lang={lang} />
     </>
   );
 }

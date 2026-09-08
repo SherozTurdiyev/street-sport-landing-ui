@@ -254,6 +254,25 @@ export const uz: Kontent = {
       'Tarmoqqa kengaytirish: ikkinchi maydon, menejer, hisobot.',
     ],
   },
+  pastki: {
+    tavsif:
+      'Stadion boshqaruv tizimi: bron, kassa, smena, xodimlar va ' +
+      'hisobot bitta panelda.',
+    aloqaSarlavha: 'Aloqa',
+    telefon: '+998 93 954 21 11',
+    telegram: '@streetsportadmin',
+    manzil: 'Toshkent shahri, Uchtepa tumani, Nayman MFY',
+    tashkilot: 'StreetSport MCHJ',
+    havolalarSarlavha: 'Bo\u2019limlar',
+    havolalar: [
+      { yorliq: 'Mahsulot qamrovi', langar: '#imkoniyatlar' },
+      { yorliq: 'Kim nima qila oladi', langar: '#rollar' },
+      { yorliq: 'Narx', langar: '#narx' },
+      { yorliq: "Demo so'rash", langar: '#demo' },
+    ],
+    kirish: 'Tizimga kirish',
+    huquq: 'Barcha huquqlar himoyalangan.',
+  },
   forma: {
     sarlavha: "Demo so'rash",
     izoh:
