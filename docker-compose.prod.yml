@@ -1,0 +1,11 @@
+services:
+  landing:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_SAYT_URL: ${NEXT_PUBLIC_SAYT_URL}
+    restart: unless-stopped
+    # Faqat localga bog'lanadi — tashqariga nginx chiqaradi.
+    ports:
+      - '127.0.0.1:3000:3000'
