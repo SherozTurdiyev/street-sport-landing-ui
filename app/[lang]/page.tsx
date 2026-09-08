@@ -6,6 +6,9 @@ import { Muammo } from '@/komponentlar/bloklar/Muammo';
 import { Imkoniyatlar } from '@/komponentlar/bloklar/Imkoniyatlar';
 import { Komissiya } from '@/komponentlar/bloklar/Komissiya';
 import { Rollar } from '@/komponentlar/bloklar/Rollar';
+import { Narx } from '@/komponentlar/bloklar/Narx';
+import { Ishonch } from '@/komponentlar/bloklar/Ishonch';
+import { Qadamlar } from '@/komponentlar/bloklar/Qadamlar';
 
 export default async function Sahifa({
   params,
@@ -24,6 +27,9 @@ export default async function Sahifa({
         <Imkoniyatlar lang={lang} />
         <Komissiya lang={lang} />
         <Rollar lang={lang} />
+        <Narx lang={lang} />
+        <Ishonch lang={lang} />
+        <Qadamlar lang={lang} />
       </main>
     </>
   );

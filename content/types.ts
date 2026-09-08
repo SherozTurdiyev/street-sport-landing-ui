@@ -14,6 +14,8 @@ export type ImkoniyatKartochkasi = {
   suratAlt: string;
 };
 
+export type IshonchKartochkasi = { sarlavha: string; matn: string };
+
 export type Rol = {
   nom: string;
   /** Rol nimani ko'radi: "Barcha stadionlar, barcha pul". */
@@ -92,5 +94,49 @@ export type Kontent = {
     /** Aynan to'rtta — tizimdagi rollar soni. */
     rollar: [Rol, Rol, Rol, Rol];
     qilaOlmaydiYorligi: string;
+  };
+  narx: {
+    sarlavha: string;
+    asosiySon: string;
+    asosiyIzoh: string;
+    paketlarSarlavha: string;
+    paketlarIzoh: string;
+    ustunlar: {
+      tarif: string;
+      narx: string;
+      qachon: string;
+      tejash: string;
+    };
+    /**
+     * Tarif kaliti → ko'rinadigan nom. Kalitlar `lib/narx.ts` dagi
+     * `TarifKaliti` bilan bir xil bo'lishi shart: yangi tarif
+     * qo'shilsa, TypeScript shu yerda yiqiladi.
+     */
+    nomlar: Record<
+      'boshlangich' | 'standart' | 'biznes' | 'pro' | 'korporativ',
+      string
+    >;
+    harBiri: string;
+    kelishuv: string;
+    /** "Qachondan foydali" ustuni uchun: "10 stadiondan". */
+    stadiondan: string;
+    /** Tejash katakchasi uchun: "450 000 (19 tada)". */
+    tejashOrni: string;
+    eslatma: string;
+  };
+  ishonch: {
+    sarlavha: string;
+    kartochkalar: [
+      IshonchKartochkasi,
+      IshonchKartochkasi,
+      IshonchKartochkasi,
+      IshonchKartochkasi,
+    ];
+  };
+  qadamlar: {
+    sarlavha: string;
+    shartlar: string[];
+    keyingiSarlavha: string;
+    qadamlar: string[];
   };
 };

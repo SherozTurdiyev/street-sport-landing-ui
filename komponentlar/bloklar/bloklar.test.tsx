@@ -7,6 +7,9 @@ import { Muammo } from './Muammo';
 import { Komissiya } from './Komissiya';
 import { Imkoniyatlar } from './Imkoniyatlar';
 import { Rollar } from './Rollar';
+import { Narx } from './Narx';
+import { Ishonch } from './Ishonch';
+import { Qadamlar } from './Qadamlar';
 
 // `next/image` jsdom da haqiqiy optimizatsiyani talab qiladi.
 vi.mock('next/image', () => ({
@@ -101,5 +104,57 @@ describe('Rollar bloki', () => {
     for (const r of cheklovli) {
       expect(screen.getByText(r.qilaOlmaydi!)).toBeInTheDocument();
     }
+  });
+});
+
+describe('Narx bloki', () => {
+  it.each(TILLAR)('%s: asosiy raqam eng ko’zga tashlanadi', (lang) => {
+    const t = kontent(lang).narx;
+    render(<Narx lang={lang} />);
+
+    // Mijozlarning aksariyati 1–4 maydonli. Ular birinchi ko'radigan
+    // raqam 50 000 bo'lishi kerak, 2 million emas.
+    expect(
+      screen.getByRole('heading', { level: 2, name: t.sarlavha }),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('asosiy-narx')).toHaveTextContent('50');
+  });
+
+  it.each(TILLAR)('%s: beshta tarif qatori', (lang) => {
+    render(<Narx lang={lang} />);
+    // Sarlavha qatori + beshta tarif.
+    expect(screen.getAllByRole('row')).toHaveLength(6);
+  });
+
+  it('tejash ustuni hisoblanadi, qo’lda yozilmaydi', () => {
+    render(<Narx lang="uz" />);
+    // Standart 19 stadiongacha: 19 × 50 000 = 950 000, paket 500 000,
+    // ya'ni 450 000 tejaladi. Raqam jadvalda emas, lib/narx.ts da.
+    expect(screen.getByTestId('tejash-standart')).toHaveTextContent('450');
+    // Boshlang'ich va korporativda tejash yo'q.
+    expect(screen.getByTestId('tejash-boshlangich')).toHaveTextContent('—');
+    expect(screen.getByTestId('tejash-korporativ')).toHaveTextContent('—');
+  });
+});
+
+describe('Ishonch bloki', () => {
+  it.each(TILLAR)('%s: to’rtta qoida', (lang) => {
+    const t = kontent(lang).ishonch;
+    render(<Ishonch lang={lang} />);
+    for (const k of t.kartochkalar) {
+      expect(
+        screen.getByRole('heading', { level: 3, name: k.sarlavha }),
+      ).toBeInTheDocument();
+    }
+  });
+});
+
+describe('Qadamlar bloki', () => {
+  it.each(TILLAR)('%s: shartlar va raqamlangan qadamlar', (lang) => {
+    const t = kontent(lang).qadamlar;
+    render(<Qadamlar lang={lang} />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(
+      t.shartlar.length + t.qadamlar.length,
+    );
   });
 });

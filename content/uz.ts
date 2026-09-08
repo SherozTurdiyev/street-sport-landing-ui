@@ -178,4 +178,80 @@ export const uz: Kontent = {
     ],
     qilaOlmaydiYorligi: 'Qila olmaydi:',
   },
+  narx: {
+    sarlavha: 'Narx',
+    asosiySon: '50 000',
+    asosiyIzoh: "so'm — bitta stadion uchun oyiga",
+    paketlarSarlavha: "Ko'p stadionli tashkilotlar uchun paketlar",
+    paketlarIzoh:
+      "Paket majburiy emas. Qaysi biri arzon bo'lsa, siz shuni " +
+      "to'laysiz — stadion qo'shilganda to'lov keskin oshmaydi.",
+    ustunlar: {
+      tarif: 'Tarif',
+      narx: 'Oyiga',
+      qachon: 'Qachondan foydali',
+      tejash: 'Tejash',
+    },
+    nomlar: {
+      boshlangich: "Boshlang'ich",
+      standart: 'Standart',
+      biznes: 'Biznes',
+      pro: 'Pro',
+      korporativ: 'Korporativ',
+    },
+    harBiri: 'har biri 50 000',
+    kelishuv: 'kelishuv asosida',
+    stadiondan: 'stadiondan',
+    tejashOrni: 'tada',
+    eslatma:
+      "Hisob-kitob oylik. To'lov usuli va shartnoma demo suhbatida " +
+      'kelishiladi.',
+  },
+  ishonch: {
+    sarlavha: 'Ishonch qoidalari',
+    kartochkalar: [
+      {
+        sarlavha: "Ma'lumot ajratilgan",
+        matn:
+          "Har bir so'rov tashkilot ichida. Boshqa MCHJ ning broni, " +
+          "mijozi, kassasi yo'q.",
+      },
+      {
+        sarlavha: "Vaqt to'qnashmaydi",
+        matn:
+          'Bir xil soatga ikkita bron bazada rad etiladi — hatto ikki ' +
+          'kishi bir vaqtda bossa ham.',
+      },
+      {
+        sarlavha: 'Pul aniq',
+        matn:
+          "Summa satr. Eski bron narxi keyin o'zgarmaydi. Qaytarish " +
+          'alohida yozuv.',
+      },
+      {
+        sarlavha: 'Sessiya xavfsiz',
+        matn:
+          "Kirish telefonga bog'liq. Noto'g'ri paroldan keyin hisob " +
+          'vaqtincha yopiladi. Chiqish barcha qurilmadan mumkin.',
+      },
+    ],
+  },
+  qadamlar: {
+    sarlavha: 'Qanday ishga tushadi',
+    shartlar: [
+      "Brauzerda ochiladi — alohida dastur o'rnatilmaydi. Telefon orqali " +
+        'ham ishlaydi.',
+      "Vaqt — Toshkent. Pul — so'm.",
+      'Platforma tashkilot ochadi, direktor telefon va vaqtinchalik parol oladi.',
+      'Direktor stadion, narx, ish vaqti va xodimlarni kiritadi — shu ' +
+        'kundan bron ketadi.',
+    ],
+    keyingiSarlavha: 'Keyingi qadam',
+    qadamlar: [
+      '30 daqiqalik demo: direktor va administrator hisobi bilan ' +
+        "kalendar, to'lov, smena.",
+      'Bitta stadionda 1–2 haftalik sinov: jonli bronlar, kassa yopilishi.',
+      'Tarmoqqa kengaytirish: ikkinchi maydon, menejer, hisobot.',
+    ],
+  },
 };
