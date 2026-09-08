@@ -16,6 +16,12 @@ export type ImkoniyatKartochkasi = {
 
 export type IshonchKartochkasi = { sarlavha: string; matn: string };
 
+export type FormaMaydoni = {
+  yorliq: string;
+  ozgaYozuv: string;
+  xato?: string;
+};
+
 export type Rol = {
   nom: string;
   /** Rol nimani ko'radi: "Barcha stadionlar, barcha pul". */
@@ -138,5 +144,22 @@ export type Kontent = {
     shartlar: string[];
     keyingiSarlavha: string;
     qadamlar: string[];
+  };
+  forma: {
+    sarlavha: string;
+    izoh: string;
+    /** `Required` — majburiy maydonda xato matni ham bo'lishi SHART. */
+    ism: Required<FormaMaydoni>;
+    telefon: Required<FormaMaydoni>;
+    stadionSoni: FormaMaydoni;
+    shahar: FormaMaydoni;
+    izohMaydoni: FormaMaydoni;
+    yuborish: string;
+    yuborilmoqda: string;
+    muvaffaqiyat: string;
+    muvaffaqiyatIzoh: string;
+    xato: string;
+    kopUrinish: string;
+    maxfiylik: string;
   };
 };

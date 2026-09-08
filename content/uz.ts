@@ -254,4 +254,35 @@ export const uz: Kontent = {
       'Tarmoqqa kengaytirish: ikkinchi maydon, menejer, hisobot.',
     ],
   },
+  forma: {
+    sarlavha: "Demo so'rash",
+    izoh:
+      "Raqamingizni qoldiring — 30 daqiqalik demo uchun bog'lanamiz. " +
+      "Ro'yxatdan o'tish yoki karta kiritish shart emas.",
+    ism: {
+      yorliq: 'Ismingiz',
+      ozgaYozuv: 'Alisher Karimov',
+      xato: 'Ismingizni yozing (kamida 3 harf).',
+    },
+    telefon: {
+      yorliq: 'Telefon raqami',
+      ozgaYozuv: '+998 90 123 45 67',
+      xato: "Telefon raqamini to'liq yozing. Namuna: +998 90 123 45 67",
+    },
+    stadionSoni: { yorliq: 'Nechta stadion (ixtiyoriy)', ozgaYozuv: '2' },
+    shahar: { yorliq: 'Shahar (ixtiyoriy)', ozgaYozuv: 'Toshkent' },
+    izohMaydoni: {
+      yorliq: 'Izoh (ixtiyoriy)',
+      ozgaYozuv: "Ikki maydonim bor, ko'rmoqchiman.",
+    },
+    yuborish: 'Yuborish',
+    yuborilmoqda: 'Yuborilmoqda…',
+    muvaffaqiyat: 'Murojaatingiz qabul qilindi.',
+    muvaffaqiyatIzoh: "Ish kunlari ichida siz bilan bog'lanamiz.",
+    xato: "Yuborib bo'lmadi. Internetni tekshirib, qaytadan urinib ko'ring.",
+    kopUrinish: "Juda ko'p urinish bo'ldi. Bir daqiqadan keyin urinib ko'ring.",
+    maxfiylik:
+      'Raqamingiz faqat shu murojaat uchun ishlatiladi va uchinchi ' +
+      'shaxsga berilmaydi.',
+  },
 };
