@@ -2117,10 +2117,14 @@ MSG
 Bajarish paytida to'ldiriladi. Bo'sh qolgan katak — bajarilmagan
 qadam.
 
+O'lchov usuli: `/uz` ning HTML idagi `<script>` havolalari bo'yicha
+faqat BOSHLANG'ICH yuklanadigan bo'laklar, gzip qilingan holda.
+Bazaviy qiymat 8dd58fd kommitidan alohida ish daraxtida o'lchandi.
+
 | O'lchov | Oldin | Keyin | Farq |
 |---|---|---|---|
-| `.next/static/chunks` (gzip) | 186 KB (190 859 b) | | |
-| `/uz` sahifa hajmi | | | |
+| `/uz` boshlang'ich JS (gzip) | 186.4 KB (190 905 b) | 197.7 KB (202 491 b) | **+11.3 KB** |
+| Dangasa bo'lak (gidratatsiyadan keyin) | — | 19.0 KB | — |
 | `public/maydon.webp` | — | 164 KB (168 200 b) | — |
 
 ## Nima QILINMAYDI
