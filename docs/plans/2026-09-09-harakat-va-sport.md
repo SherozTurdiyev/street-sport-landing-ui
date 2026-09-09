@@ -2121,7 +2121,7 @@ qadam.
 |---|---|---|---|
 | `.next/static/chunks` (gzip) | 186 KB (190 859 b) | | |
 | `/uz` sahifa hajmi | | | |
-| `public/maydon.webp` | — | | |
+| `public/maydon.webp` | — | 164 KB (168 200 b) | — |
 
 ## Nima QILINMAYDI
 
