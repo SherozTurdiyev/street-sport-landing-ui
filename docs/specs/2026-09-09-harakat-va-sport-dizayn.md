@@ -65,7 +65,10 @@ Yechim — animatsiyani **qobiq** sifatida yozish:
 
 `children` prop orqali uzatilgan element klient chegarasidan tashqarida
 qoladi — React uni serverda chizib, tayyor holda uzatadi. Shu sabab
-bloklarning birortasiga ham `'use client'` qo'shilmaydi.
+birorta blokka ham YANGI `'use client'` qo'shilmaydi.
+
+`DemoFormasi` va `TilAlmashtirgich` allaqachon klient komponent va
+shundayligicha qoladi — ular animatsiyadan oldin ham interaktiv edi.
 
 **Tekshiruv:** implementatsiyadan keyin `.next` chiqishida blok
 matnlari klient bundle'ida bo'lmasligi kerak.
@@ -103,7 +106,7 @@ vazifasini bajaradi.
 
 | Belgi | Joyi | Nima qiladi |
 |---|---|---|
-| Markaziy chiziq | Bo'limlar orasida | Ingichka chiziq, o'rtasida doira. `--color-chegara` rangida. Ajratgich vazifasini bajaradi va ayni paytda futbol maydonining eng taniqli belgisi. |
+| Markaziy chiziq | `Bolim.tsx` ning yuqori qismida | Ingichka chiziq, o'rtasida doira. `--color-chegara` rangida. Bitta joyda qo'shiladi va `Bolim` ishlatadigan HAR bir blokda avtomatik paydo bo'ladi. Sarlavha `Bolim` ishlatmaydi — unda chiziq bo'lmaydi, kerak ham emas. |
 | Jarima yoyi | Sarlavha foni | Surat ustida juda xira SVG |
 | Pas chizig'i | Qadamlar bloki | Qadamlar orasida uzuq chiziqli yoy. Blok mazmunan ketma-ketlik — belgi mazmunga mos. |
 | Markaziy doira | Narx bloki | `50 000` orqasida xira doira, raqamni nishonga o'xshatadi |
