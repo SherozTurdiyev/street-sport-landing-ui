@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { Lang } from '@/lib/til';
 import { kontent } from '@/content';
+import { Ketma } from '@/harakat/Ketma';
 
 const TELEFON_RAQAM = '+998939542111';
 const TELEGRAM = 'https://t.me/streetsportadmin';
@@ -12,7 +13,7 @@ export function Pastki({ lang }: { lang: Lang }) {
 
   return (
     <footer className="border-t border-chegara px-4 py-12">
-      <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
+      <Ketma className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-3">
         <div>
           <div className="flex items-center gap-3">
             <Image
@@ -68,7 +69,7 @@ export function Pastki({ lang }: { lang: Lang }) {
             </li>
           </ul>
         </div>
-      </div>
+      </Ketma>
 
       <p className="mx-auto mt-10 max-w-6xl text-xs text-matn-songan">
         © {yil} {t.tashkilot}. {t.huquq}

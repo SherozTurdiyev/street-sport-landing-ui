@@ -1,5 +1,6 @@
 import type { Lang } from '@/lib/til';
 import { kontent } from '@/content';
+import { Ketma } from '@/harakat/Ketma';
 import { Bolim } from '../Bolim';
 
 export function Rollar({ lang }: { lang: Lang }) {
@@ -7,7 +8,7 @@ export function Rollar({ lang }: { lang: Lang }) {
 
   return (
     <Bolim id="rollar" sarlavha={t.sarlavha} izoh={t.izoh}>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <Ketma className="grid gap-4 lg:grid-cols-2">
         {t.rollar.map((rol) => (
           <article
             key={rol.nom}
@@ -37,7 +38,7 @@ export function Rollar({ lang }: { lang: Lang }) {
             )}
           </article>
         ))}
-      </div>
+      </Ketma>
     </Bolim>
   );
 }

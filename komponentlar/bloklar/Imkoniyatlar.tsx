@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { Lang } from '@/lib/til';
 import { kontent } from '@/content';
+import { Ketma } from '@/harakat/Ketma';
 import { Bolim } from '../Bolim';
 
 export function Imkoniyatlar({ lang }: { lang: Lang }) {
@@ -8,7 +9,7 @@ export function Imkoniyatlar({ lang }: { lang: Lang }) {
 
   return (
     <Bolim id="imkoniyatlar" sarlavha={t.sarlavha} izoh={t.izoh}>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <Ketma className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {t.kartochkalar.map((k) => (
           <article
             key={k.sarlavha}
@@ -38,7 +39,7 @@ export function Imkoniyatlar({ lang }: { lang: Lang }) {
             </div>
           </article>
         ))}
-      </div>
+      </Ketma>
     </Bolim>
   );
 }

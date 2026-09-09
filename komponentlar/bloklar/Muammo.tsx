@@ -1,5 +1,6 @@
 import type { Lang } from '@/lib/til';
 import { kontent } from '@/content';
+import { Ketma } from '@/harakat/Ketma';
 import { Bolim } from '../Bolim';
 import { Kartochka } from '../Kartochka';
 
@@ -8,7 +9,7 @@ export function Muammo({ lang }: { lang: Lang }) {
 
   return (
     <Bolim id="muammo" sarlavha={t.sarlavha}>
-      <div className="grid gap-4 md:grid-cols-2">
+      <Ketma className="grid gap-4 md:grid-cols-2">
         {[t.hozir, t.yechim].map((ustun, i) => (
           <Kartochka key={ustun.sarlavha}>
             <h3 className="font-semibold">{ustun.sarlavha}</h3>
@@ -33,7 +34,7 @@ export function Muammo({ lang }: { lang: Lang }) {
             </ul>
           </Kartochka>
         ))}
-      </div>
+      </Ketma>
     </Bolim>
   );
 }
