@@ -158,3 +158,16 @@ describe('Qadamlar bloki', () => {
     );
   });
 });
+
+describe('Qadamlar bloki semantikasi', () => {
+  it.each(TILLAR)('%s: keyingi qadamlar ro’yxat bo’lib qoladi', (lang) => {
+    const t = kontent(lang).qadamlar;
+    render(<Qadamlar lang={lang} />);
+    // Pas chizig'i uchun `ol` ni `div` ga almashtirdik — ro'yxat
+    // semantikasi ARIA orqali saqlanishi SHART.
+    const royxatlar = screen.getAllByRole('list');
+    const elementlar = screen.getAllByRole('listitem');
+    expect(royxatlar.length).toBeGreaterThanOrEqual(1);
+    expect(elementlar.length).toBeGreaterThanOrEqual(t.qadamlar.length);
+  });
+});
