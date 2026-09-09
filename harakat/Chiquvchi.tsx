@@ -19,11 +19,19 @@ export function Chiquvchi({
   children,
   kechikish = 0,
   className,
+  rol,
 }: {
   children: ReactNode;
   /** s — ketma-ket chiqishda ishlatiladi. */
   kechikish?: number;
   className?: string;
+  /*
+   * Semantik ro'yxat ichida qobiq ro'yxat bilan element orasida
+   * turib qolmasligi kerak: ARIA da `list` ning bevosita bolasi
+   * `listitem` bo'lishi shart. Shuning uchun rolni qobiqning O'ZI
+   * oladi (`Ketma` uni shunday uzatadi).
+   */
+  rol?: 'listitem';
 }) {
   const kamaytirilgan = useReducedMotion();
 
@@ -31,7 +39,7 @@ export function Chiquvchi({
   // element darhol o'z joyida turadi.
   if (kamaytirilgan) {
     return (
-      <div data-chiquvchi className={className}>
+      <div data-chiquvchi className={className} role={rol}>
         {children}
       </div>
     );
@@ -41,6 +49,7 @@ export function Chiquvchi({
     <m.div
       data-chiquvchi
       className={className}
+      role={rol}
       initial={{ opacity: 0, y: MASOFA }}
       whileInView={{ opacity: 1, y: 0 }}
       // `once` — pastga-yuqoriga skrollda qayta o'ynamaydi.
