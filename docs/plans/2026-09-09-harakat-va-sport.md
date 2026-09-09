@@ -80,10 +80,19 @@ ni `whileInView` uchun ishlatadi. Stub'siz mavjud testlar ham yiqiladi.
 
 - [ ] **Qadam 1: Bazaviy bundle hajmini yozib olish**
 
+Next 16 build chiqishida hajm ustuni YO'Q (09.09.2026 da tekshirildi)
+— shuning uchun bo'laklarni o'zimiz gzip qilib o'lchaymiz:
+
 ```bash
-npm run build 2>&1 | tee /tmp/bundle-oldin.txt
-grep -A6 "First Load JS" /tmp/bundle-oldin.txt
+npm run build >/dev/null 2>&1
+jami=0
+for f in .next/static/chunks/**/*.js(N); do
+  jami=$((jami + $(gzip -c "$f" | wc -c)))
+done
+echo "chunks jami (gzip): $((jami / 1024)) KB ($jami bayt)"
 ```
+
+Bu `zsh` sintaksisi (`(N)` — mos kelmasa bo'sh qaytaradi).
 
 Chiqqan raqamni shu faylning oxiridagi "O'lchovlar" jadvaliga yozing.
 Bu **oldin** ustuni.
@@ -143,6 +152,9 @@ import '@testing-library/jest-dom/vitest';
 class BoshIntersectionObserver implements IntersectionObserver {
   readonly root = null;
   readonly rootMargin = '';
+  // TypeScript 6 ning DOM ta'rifi buni ham talab qiladi. Usiz
+  // `npm run typecheck` TS2420 bilan yiqiladi.
+  readonly scrollMargin = '';
   readonly thresholds: readonly number[] = [];
   observe(): void {}
   unobserve(): void {}
@@ -494,12 +506,8 @@ Kutilgan: hammasi o'tadi.
 
 - [ ] **Qadam 10: Bundle deltasini O'LCHASH va yozib olish**
 
-```bash
-npm run build 2>&1 | tee /tmp/bundle-keyin.txt
-grep -A6 "First Load JS" /tmp/bundle-keyin.txt
-```
-
-Natijani shu faylning oxiridagi jadvalga yozing.
+1-vazifadagi AYNAN SHU skriptni qayta yurgizing va natijani jadvalga
+yozing. Boshqa usul bilan o'lchash solishtirishni ma'nosiz qiladi.
 
 **Agar o'sish 15KB (gz) dan oshsa:** to'xtang va foydalanuvchiga
 xabar bering. Spec §7 shuni talab qiladi. Davom etmang.
@@ -2005,12 +2013,8 @@ MSG
 
 - [ ] **Qadam 1: Bundle deltasini yakuniy o'lchash**
 
-```bash
-npm run build 2>&1 | tee /tmp/bundle-yakuniy.txt
-grep -A8 "First Load JS" /tmp/bundle-yakuniy.txt
-```
-
-Natijani quyidagi "O'lchovlar" jadvaliga yozing.
+1-vazifadagi AYNAN SHU skriptni qayta yurgizing va natijani quyidagi
+"O'lchovlar" jadvaliga yozing.
 
 **Agar oldingi holatdan 15KB (gz) ortiq o'sgan bo'lsa:**
 foydalanuvchiga xabar bering va yengilroq variantni taklif qiling.
@@ -2115,7 +2119,7 @@ qadam.
 
 | O'lchov | Oldin | Keyin | Farq |
 |---|---|---|---|
-| First Load JS (shared) | | | |
+| `.next/static/chunks` (gzip) | 186 KB (190 859 b) | | |
 | `/uz` sahifa hajmi | | | |
 | `public/maydon.webp` | — | | |
 
