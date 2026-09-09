@@ -43,3 +43,28 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/*
+ * Sarlavha surati sekin yaqinlashadi. CSS da, motion da emas: bu
+ * bitta element uchun bir martalik harakat va uni JS ga bog'lash
+ * ortiqcha. `transform` — kompozitor qatlamida ishlanadi, sahifani
+ * qayta hisoblashga majburlamaydi.
+ */
+@keyframes sekin-yaqinlash {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.sekin-yaqinlash {
+  animation: sekin-yaqinlash 12s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sekin-yaqinlash {
+    animation: none;
+  }
+}

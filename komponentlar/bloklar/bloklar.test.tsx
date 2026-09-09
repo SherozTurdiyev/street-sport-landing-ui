@@ -37,6 +37,14 @@ describe('Sarlavha bloki', () => {
       expect(screen.getByText(k.qiymat)).toBeInTheDocument();
     }
   });
+
+  it.each(TILLAR)('%s: fon surati bezak sifatida belgilangan', (lang) => {
+    const { container } = render(<Sarlavha lang={lang} />);
+    // Fon surati MA'NO tashimaydi. `alt=""` bo'lmasa, ekran
+    // o'quvchisi fayl nomini o'qib berardi.
+    const fon = container.querySelector('img[src="/maydon.webp"]');
+    expect(fon).toHaveAttribute('alt', '');
+  });
 });
 
 describe('Muammo bloki', () => {
