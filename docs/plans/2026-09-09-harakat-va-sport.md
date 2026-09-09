@@ -1337,24 +1337,17 @@ o'zgartiring:
 ```tsx
         <Ketma className="space-y-3" rol="list">
           {t.qadamlar.map((qadam, i) => (
-            <div key={qadam} role="listitem" className="flex gap-4">
+            <div key={qadam} className="flex gap-4">
 ```
 
-Va `Ketma.tsx` ga `rol` prop qo'shing:
+`rol` propi `Ketma` da 5-vazifada allaqachon aniqlangan — bu yerda
+faqat ishlatiladi, uni qo'shish kerak emas.
 
-```tsx
-export function Ketma({
-  children,
-  className,
-  rol,
-}: {
-  children: ReactNode;
-  className?: string;
-  rol?: 'list';
-}) {
-  return (
-    <div className={className} role={rol}>
-```
+DIQQAT: `role="listitem"` ni ichkaridagi `div` ga QO'YMANG.
+`Ketma` uni `Chiquvchi` qobig'ining O'ZIGA beradi, chunki ARIA da
+`list` ning bevosita bolasi `listitem` bo'lishi shart — oradagi
+rolsiz qobiq bu bog'lanishni uzib qo'yishi mumkin. Yuqoridagi kodda
+shuning uchun oddiy `div` yozilgan: rol o'zi keladi.
 
 - [ ] **Qadam 5: Ro'yxat semantikasi uchun test qo'shish**
 
@@ -1375,6 +1368,7 @@ describe('Qadamlar bloki semantikasi', () => {
 });
 ```
 
+
 - [ ] **Qadam 6: O'tishini tasdiqlash**
 
 Buyruq: `npm run lint && npm run typecheck && npx vitest run`
@@ -1384,8 +1378,7 @@ Kutilgan: hammasi o'tadi.
 
 ```bash
 git add sport/PasChizigi.tsx sport/PasChizigi.test.tsx \
-  harakat/Ketma.tsx komponentlar/bloklar/Qadamlar.tsx \
-  komponentlar/bloklar/bloklar.test.tsx
+  komponentlar/bloklar/Qadamlar.tsx komponentlar/bloklar/bloklar.test.tsx
 git commit -F - <<'MSG'
 feat: qadamlar blokida pas chizig'i
 
