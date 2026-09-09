@@ -179,3 +179,13 @@ describe('Qadamlar bloki semantikasi', () => {
     expect(elementlar.length).toBeGreaterThanOrEqual(t.qadamlar.length);
   });
 });
+
+describe('Narx bloki sanagichi', () => {
+  it.each(TILLAR)('%s: asosiy narx matn sifatida turadi', (lang) => {
+    const t = kontent(lang).narx;
+    render(<Narx lang={lang} />);
+    // Animatsiya ishlamasa ham raqam ko'rinishi SHART: qidiruv
+    // tizimi va JS siz foydalanuvchi shuni o'qiydi.
+    expect(screen.getByTestId('asosiy-narx')).toHaveTextContent(t.asosiySon);
+  });
+});
