@@ -86,6 +86,83 @@ chiqaradi — API va adminka bilan bir xil naqsh.
 **Serverda `CORS_ORIGINS` ni ham yangilang:** backend `.env` iga
 landing domenini qo'shing, aks holda forma ishlamaydi.
 
+## Harakat tizimi
+
+Animatsiyalar `motion` (LazyMotion rejimi) bilan qurilgan. Barcha
+davomiylik, egri chiziq va masofa qiymatlari `harakat/vaqt.ts` da —
+blok ichida qo'lda yozilgan qiymat xato hisoblanadi, chunki o'nta
+blok bir xil his berishi aynan shu jadvalga tayanadi.
+
+Bloklar SERVER komponentligicha qoladi: animatsiya `children` prop
+orqali qobiq sifatida qo'llanadi (`harakat/Chiquvchi.tsx`). Blokni
+`'use client'` qilish o'rniga uni qobiqqa o'rash kerak — aks holda
+blok matni klient bundle'iga tushadi.
+
+### Fayllar
+
+| Fayl                          | Vazifasi                                       |
+| ----------------------------- | ---------------------------------------------- |
+| `harakat/vaqt.ts`             | Davomiylik, egri, masofa — yagona manba        |
+| `harakat/kuzatuv.ts`          | `prefers-reduced-motion` va ko'rinish kuzatuvi |
+| `harakat/HarakatProvider.tsx` | `LazyMotion` qobig'i, ildiz layoutda           |
+| `harakat/Chiquvchi.tsx`       | Skrollda chiqish                               |
+| `harakat/Ketma.tsx`           | Ro'yxatlar uchun ketma-ket chiqish             |
+| `harakat/Sanagich.tsx`        | Raqamni nolgan sanash                          |
+| `harakat/SkrollFon.tsx`       | Panel foni: yuqorida shaffof, skrollda quyuq   |
+| `sport/*.tsx`                 | Maydon chiziqlari — SVG belgilar               |
+
+### Bundle narxi
+
+`/uz` sahifasi boshlang'ich yuklaydigan JS, gzip qilingan holda:
+
+|                                        | Hajm         |
+| -------------------------------------- | ------------ |
+| Harakat tizimisiz                      | 186.4 KB     |
+| Harakat tizimi bilan                   | 204.3 KB     |
+| **O'sish**                             | **+17.9 KB** |
+| Dangasa bo'lak (gidratatsiyadan keyin) | 17.6 KB      |
+
+O'lchash usuli — `/uz` HTML idagi `<script>` havolalari bo'yicha
+bo'laklarni gzip qilib qo'shish. `next build` chiqishida Next 16 da
+hajm ustuni yo'q.
+
+`LazyMotion` ning kichik rejimi ishlatilgan, lekin uning o'zi
+`motion/react` dan keladi va o'sha import butun kutubxonani
+boshlang'ich bo'lakka tortadi. Buni kamaytirishga urinildi:
+`useReducedMotion` va `useInView` o'zimizniki qilib yozildi va
+`motion/react` dan to'rtta import olib tashlandi — natija atigi
+**294 bayt**. `framer-motion/m` da `LazyMotion` yo'q, ya'ni to'liq
+kirish nuqtasini chetlab o'tish yo'li topilmadi.
+
+Bundle ni jiddiy kamaytirishning yagona yo'li — `motion` dan voz
+kechib, chiqish animatsiyalarini CSS va `IntersectionObserver` bilan
+yozish (`harakat/kuzatuv.ts` dagi `useKorindi` allaqachon tayyor).
+Bu ~18 KB ni deyarli nolga tushirardi.
+
+### Kirish imkoniyati
+
+- `prefers-reduced-motion: reduce` da barcha harakat o'chadi va
+  kontent darhol joyida turadi.
+- JS o'chirilgan brauzerda `app/layout.tsx` dagi `noscript` qoidasi
+  kontentni ko'rsatadi. Diqqat: bu JS O'CHIRILGAN holatni yopadi;
+  JS yuklanib keyin XATO bersa, kontent yashirin qoladi — buni
+  to'liq yopib bo'lmaydi.
+
+### Tekshirish
+
+`next start` `output: standalone` bilan ISHLAMAYDI. To'g'ri usul:
+
+```bash
+npm run build
+cp -r public .next/standalone/
+cp -r .next/static .next/standalone/.next/
+PORT=3100 node .next/standalone/server.js
+```
+
+Skroll bilan tekshirganda kuzatgichga ulgurish uchun har qadamda
+~300ms kutish kerak — tezroq surilsa, animatsiya ishga tushmay
+qoladi va o'lchov yolg'on "yashirin" ko'rsatadi.
+
 ## Domenga ko'chirishda
 
 `streetsport.uz` ga o'tganda uchtasi birga o'zgaradi: DNS, sertifikat va

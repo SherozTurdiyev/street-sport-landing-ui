@@ -78,7 +78,7 @@ yakuniy tekshiruv uchun).
 `motion` `matchMedia` ni `useReducedMotion` uchun, `IntersectionObserver`
 ni `whileInView` uchun ishlatadi. Stub'siz mavjud testlar ham yiqiladi.
 
-- [ ] **Qadam 1: Bazaviy bundle hajmini yozib olish**
+- [x] **Qadam 1: Bazaviy bundle hajmini yozib olish**
 
 Next 16 build chiqishida hajm ustuni YO'Q (09.09.2026 da tekshirildi)
 — shuning uchun bo'laklarni o'zimiz gzip qilib o'lchaymiz:
@@ -97,7 +97,7 @@ Bu `zsh` sintaksisi (`(N)` — mos kelmasa bo'sh qaytaradi).
 Chiqqan raqamni shu faylning oxiridagi "O'lchovlar" jadvaliga yozing.
 Bu **oldin** ustuni.
 
-- [ ] **Qadam 2: `motion` ni o'rnatish**
+- [x] **Qadam 2: `motion` ni o'rnatish**
 
 ```bash
 npx -y npm@11 install motion@13.2.0
@@ -106,7 +106,7 @@ npx -y npm@11 install motion@13.2.0
 `npm@11` ataylab: bu loyihada npm 10.9.0 `edgesOut` xatosi bilan
 yiqiladi (README da yozilgan).
 
-- [ ] **Qadam 3: Yiqiladigan testni yozish**
+- [x] **Qadam 3: Yiqiladigan testni yozish**
 
 `test/muhit.test.ts`:
 
@@ -130,12 +130,12 @@ describe('test muhiti', () => {
 });
 ```
 
-- [ ] **Qadam 4: Yiqilishini tasdiqlash**
+- [x] **Qadam 4: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run test/muhit.test.ts`
 Kutilgan: FAIL — `expected "undefined" to be "function"`
 
-- [ ] **Qadam 5: Stub'larni yozish**
+- [x] **Qadam 5: Stub'larni yozish**
 
 `test/setup.ts` ni to'liq shunday qiling:
 
@@ -190,12 +190,12 @@ globalThis.matchMedia = (query: string): MediaQueryList =>
   }) as MediaQueryList;
 ```
 
-- [ ] **Qadam 6: O'tishini tasdiqlash**
+- [x] **Qadam 6: O'tishini tasdiqlash**
 
 Buyruq: `npx vitest run`
 Kutilgan: hamma test o'tadi — yangi 2 tasi ham, eski 6 fayl ham.
 
-- [ ] **Qadam 7: Kommit**
+- [x] **Qadam 7: Kommit**
 
 ```bash
 git add package.json package-lock.json test/setup.ts test/muhit.test.ts
@@ -225,7 +225,7 @@ MSG
 **Nima uchun:** Bu vazifa **foydalanuvchi qaroriga bog'liq**. Uni erta
 bajarish kerak, aks holda 9-vazifada to'xtab qolinadi.
 
-- [ ] **Qadam 1: Nomzodlarni yuklab olish**
+- [x] **Qadam 1: Nomzodlarni yuklab olish**
 
 Unsplash'dan 4 ta nomzod. Talablar (spec §5.1): kechki yoki sun'iy
 yoritilgan maydon, odam yuzi tanib bo'lmasin, gorizontal.
@@ -254,7 +254,7 @@ curl -sL "https://images.unsplash.com/photo-<ID>?w=2000&q=80&fm=jpg" \
 Yuklashdan oldin har suratning sahifasida litsenziya "Unsplash
 License" ekanini tasdiqlang — ba'zi suratlar cheklangan bo'ladi.
 
-- [ ] **Qadam 2: Taqqoslash sahifasini yasash**
+- [x] **Qadam 2: Taqqoslash sahifasini yasash**
 
 To'rtta nomzodni duotone qo'llangan holda, haqiqiy sarlavha matni
 bilan yonma-yon ko'rsatadigan bitta HTML fayl yasang. Duotone CSS:
@@ -276,12 +276,12 @@ bilan yonma-yon ko'rsatadigan bitta HTML fayl yasang. Duotone CSS:
 Matn sifatida `content/uz.ts` dagi haqiqiy `sarlavha.sarlavha` ni
 ishlating — soxta matn bilan o'qilishni baholab bo'lmaydi.
 
-- [ ] **Qadam 3: Foydalanuvchiga ko'rsatish va TO'XTASH**
+- [x] **Qadam 3: Foydalanuvchiga ko'rsatish va TO'XTASH**
 
 Sahifani foydalanuvchiga yuboring va tanlashini kuting.
 **Javob kelmaguncha keyingi qadamga o'tmang.**
 
-- [ ] **Qadam 4: Tanlangan suratni tayyorlash**
+- [x] **Qadam 4: Tanlangan suratni tayyorlash**
 
 ```bash
 # 2000px kenglik yetarli: sarlavha maks 1152px, 2x ekran uchun ham zaxira bor
@@ -294,7 +294,7 @@ ls -lh public/maydon.webp
 Hajm 200KB dan oshsa `-q` ni 60 gacha tushiring. 200KB — spec §5.1
 dagi qattiq chegara.
 
-- [ ] **Qadam 5: Manbani hujjatlashtirish**
+- [x] **Qadam 5: Manbani hujjatlashtirish**
 
 `docs/surat-manba.md`:
 
@@ -308,7 +308,7 @@ dagi qattiq chegara.
 Litsenziya matni: https://unsplash.com/license
 ```
 
-- [ ] **Qadam 6: Kommit**
+- [x] **Qadam 6: Kommit**
 
 ```bash
 git add public/maydon.webp docs/surat-manba.md
@@ -338,7 +338,7 @@ MSG
   `<HarakatProvider>{children}</HarakatProvider>`.
 - Ishlatadi: 4–12-vazifalardagi barcha primitiv.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `harakat/vaqt.test.ts`:
 
@@ -370,12 +370,12 @@ describe('harakat qiymatlari', () => {
 });
 ```
 
-- [ ] **Qadam 2: Yiqilishini tasdiqlash**
+- [x] **Qadam 2: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/vaqt.test.ts`
 Kutilgan: FAIL — `Failed to resolve import "./vaqt"`
 
-- [ ] **Qadam 3: `vaqt.ts` ni yozish**
+- [x] **Qadam 3: `vaqt.ts` ni yozish**
 
 ```ts
 /*
@@ -408,12 +408,12 @@ export const MASOFA = 24;
 export const ORALIQ = 0.06;
 ```
 
-- [ ] **Qadam 4: O'tishini tasdiqlash**
+- [x] **Qadam 4: O'tishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/vaqt.test.ts`
 Kutilgan: PASS (3 test)
 
-- [ ] **Qadam 5: `HarakatProvider` ni yozish**
+- [x] **Qadam 5: `HarakatProvider` ni yozish**
 
 `harakat/HarakatProvider.tsx`:
 
@@ -445,7 +445,7 @@ export function HarakatProvider({ children }: { children: ReactNode }) {
 }
 ```
 
-- [ ] **Qadam 6: `noscript` uchun yiqiladigan testni yozish**
+- [x] **Qadam 6: `noscript` uchun yiqiladigan testni yozish**
 
 `app/layout.test.tsx`:
 
@@ -470,12 +470,12 @@ describe('ildiz layout', () => {
 });
 ```
 
-- [ ] **Qadam 7: Yiqilishini tasdiqlash**
+- [x] **Qadam 7: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run app/layout.test.tsx`
 Kutilgan: FAIL — `expected null not to be null`
 
-- [ ] **Qadam 8: `app/layout.tsx` ni yangilash**
+- [x] **Qadam 8: `app/layout.tsx` ni yangilash**
 
 `<body>` ichini shunday qiling (qolgan qismi tegilmaydi):
 
@@ -499,12 +499,12 @@ Kutilgan: FAIL — `expected null not to be null`
 
 Import qo'shing: `import { HarakatProvider } from '@/harakat/HarakatProvider';`
 
-- [ ] **Qadam 9: O'tishini tasdiqlash**
+- [x] **Qadam 9: O'tishini tasdiqlash**
 
 Buyruq: `npm run lint && npm run typecheck && npx vitest run`
 Kutilgan: hammasi o'tadi.
 
-- [ ] **Qadam 10: Bundle deltasini O'LCHASH va yozib olish**
+- [x] **Qadam 10: Bundle deltasini O'LCHASH va yozib olish**
 
 1-vazifadagi AYNAN SHU skriptni qayta yurgizing va natijani jadvalga
 yozing. Boshqa usul bilan o'lchash solishtirishni ma'nosiz qiladi.
@@ -512,7 +512,7 @@ yozing. Boshqa usul bilan o'lchash solishtirishni ma'nosiz qiladi.
 **Agar o'sish 15KB (gz) dan oshsa:** to'xtang va foydalanuvchiga
 xabar bering. Spec §7 shuni talab qiladi. Davom etmang.
 
-- [ ] **Qadam 11: Kommit**
+- [x] **Qadam 11: Kommit**
 
 ```bash
 git add harakat/ app/layout.tsx app/layout.test.tsx docs/plans/
@@ -545,7 +545,7 @@ MSG
 - Beradi: `<Chiquvchi kechikish?: number>{children}</Chiquvchi>` —
   `data-chiquvchi` atributi bilan `div` chizadi.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `harakat/Chiquvchi.test.tsx`:
 
@@ -595,12 +595,12 @@ describe('Chiquvchi', () => {
 });
 ```
 
-- [ ] **Qadam 2: Yiqilishini tasdiqlash**
+- [x] **Qadam 2: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/Chiquvchi.test.tsx`
 Kutilgan: FAIL — `Failed to resolve import "./Chiquvchi"`
 
-- [ ] **Qadam 3: `Chiquvchi` ni yozish**
+- [x] **Qadam 3: `Chiquvchi` ni yozish**
 
 ```tsx
 'use client';
@@ -660,12 +660,12 @@ export function Chiquvchi({
 }
 ```
 
-- [ ] **Qadam 4: O'tishini tasdiqlash**
+- [x] **Qadam 4: O'tishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/Chiquvchi.test.tsx`
 Kutilgan: PASS (3 test)
 
-- [ ] **Qadam 5: Kommit**
+- [x] **Qadam 5: Kommit**
 
 ```bash
 git add harakat/Chiquvchi.tsx harakat/Chiquvchi.test.tsx
@@ -696,7 +696,7 @@ MSG
 - Beradi: `<Ketma>{[<div/>, <div/>]}</Ketma>` — har bolani
   `Chiquvchi` ga o'rab, `ORALIQ` bilan kechiktiradi.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `harakat/Ketma.test.tsx`:
 
@@ -754,12 +754,12 @@ describe('Ketma', () => {
 });
 ```
 
-- [ ] **Qadam 2: Yiqilishini tasdiqlash**
+- [x] **Qadam 2: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/Ketma.test.tsx`
 Kutilgan: FAIL — `Failed to resolve import "./Ketma"`
 
-- [ ] **Qadam 3: `Ketma` ni yozish**
+- [x] **Qadam 3: `Ketma` ni yozish**
 
 ```tsx
 'use client';
@@ -798,12 +798,12 @@ export function Ketma({
 }
 ```
 
-- [ ] **Qadam 4: O'tishini tasdiqlash**
+- [x] **Qadam 4: O'tishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/Ketma.test.tsx`
 Kutilgan: PASS (3 test)
 
-- [ ] **Qadam 5: Kommit**
+- [x] **Qadam 5: Kommit**
 
 ```bash
 git add harakat/Ketma.tsx harakat/Ketma.test.tsx
@@ -834,7 +834,7 @@ Animatsiyasiz (JS yo'q, harakat kamaytirilgan, qidiruv roboti) aynan
 shu ko'rsatiladi. `son` — faqat sanash uchun. Formatlashni bu komponent
 o'zi qilsa, `content/uz.ts` dagi formatdan chetga chiqib ketardi.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `harakat/Sanagich.test.tsx`:
 
@@ -883,12 +883,12 @@ describe('Sanagich', () => {
 });
 ```
 
-- [ ] **Qadam 2: Yiqilishini tasdiqlash**
+- [x] **Qadam 2: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/Sanagich.test.tsx`
 Kutilgan: FAIL — `Failed to resolve import "./Sanagich"`
 
-- [ ] **Qadam 3: `Sanagich` ni yozish**
+- [x] **Qadam 3: `Sanagich` ni yozish**
 
 ```tsx
 'use client';
@@ -964,12 +964,12 @@ export function Sanagich({
 }
 ```
 
-- [ ] **Qadam 4: O'tishini tasdiqlash**
+- [x] **Qadam 4: O'tishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/Sanagich.test.tsx`
 Kutilgan: PASS (3 test)
 
-- [ ] **Qadam 5: Kommit**
+- [x] **Qadam 5: Kommit**
 
 ```bash
 git add harakat/Sanagich.tsx harakat/Sanagich.test.tsx
@@ -1000,7 +1000,7 @@ MSG
   `<MarkaziyDoira className?: string />` — hammasi server komponent.
 - Ishlatadi: 9 va 11-vazifalar.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `sport/sport.test.tsx`:
 
@@ -1039,12 +1039,12 @@ describe('sport belgilari', () => {
 });
 ```
 
-- [ ] **Qadam 2: Yiqilishini tasdiqlash**
+- [x] **Qadam 2: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run sport/sport.test.tsx`
 Kutilgan: FAIL — `Failed to resolve import "./JarimaYoyi"`
 
-- [ ] **Qadam 3: `MarkaziyChiziq` ni yozish**
+- [x] **Qadam 3: `MarkaziyChiziq` ni yozish**
 
 ```tsx
 /**
@@ -1092,7 +1092,7 @@ export function MarkaziyChiziq() {
 }
 ```
 
-- [ ] **Qadam 4: `JarimaYoyi` ni yozish**
+- [x] **Qadam 4: `JarimaYoyi` ni yozish**
 
 ```tsx
 /**
@@ -1139,7 +1139,7 @@ export function JarimaYoyi({ className = '' }: { className?: string }) {
 }
 ```
 
-- [ ] **Qadam 5: `MarkaziyDoira` ni yozish**
+- [x] **Qadam 5: `MarkaziyDoira` ni yozish**
 
 ```tsx
 /**
@@ -1174,7 +1174,7 @@ export function MarkaziyDoira({ className = '' }: { className?: string }) {
 }
 ```
 
-- [ ] **Qadam 6: `Bolim.tsx` ga ajratgichni qo'shish**
+- [x] **Qadam 6: `Bolim.tsx` ga ajratgichni qo'shish**
 
 `<div className="mx-auto max-w-6xl">` ning BIRINCHI bolasi sifatida:
 
@@ -1192,13 +1192,13 @@ export function MarkaziyDoira({ className = '' }: { className?: string }) {
 
 Import: `import { MarkaziyChiziq } from '@/sport/MarkaziyChiziq';`
 
-- [ ] **Qadam 7: O'tishini tasdiqlash**
+- [x] **Qadam 7: O'tishini tasdiqlash**
 
 Buyruq: `npm run lint && npm run typecheck && npx vitest run`
 Kutilgan: hammasi o'tadi. Eski `bloklar.test.tsx` ham — ajratgich
 `aria-hidden` bo'lgani uchun rollarni buzmaydi.
 
-- [ ] **Qadam 8: Kommit**
+- [x] **Qadam 8: Kommit**
 
 ```bash
 git add sport/ komponentlar/Bolim.tsx
@@ -1226,7 +1226,7 @@ MSG
 - Ishlatadi: `VAQT`, `EGRI` (`harakat/vaqt.ts`).
 - Beradi: `<PasChizigi />` — klient komponent, ko'ringanda chiziladi.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `sport/PasChizigi.test.tsx`:
 
@@ -1250,12 +1250,12 @@ describe('PasChizigi', () => {
 });
 ```
 
-- [ ] **Qadam 2: Yiqilishini tasdiqlash**
+- [x] **Qadam 2: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run sport/PasChizigi.test.tsx`
 Kutilgan: FAIL — `Failed to resolve import "./PasChizigi"`
 
-- [ ] **Qadam 3: `PasChizigi` ni yozish**
+- [x] **Qadam 3: `PasChizigi` ni yozish**
 
 ```tsx
 'use client';
@@ -1300,7 +1300,7 @@ export function PasChizigi() {
 }
 ```
 
-- [ ] **Qadam 4: Qadamlar blokiga ulash**
+- [x] **Qadam 4: Qadamlar blokiga ulash**
 
 `komponentlar/bloklar/Qadamlar.tsx` da `<ol>` ni shunday o'rang:
 
@@ -1349,7 +1349,7 @@ DIQQAT: `role="listitem"` ni ichkaridagi `div` ga QO'YMANG.
 rolsiz qobiq bu bog'lanishni uzib qo'yishi mumkin. Yuqoridagi kodda
 shuning uchun oddiy `div` yozilgan: rol o'zi keladi.
 
-- [ ] **Qadam 5: Ro'yxat semantikasi uchun test qo'shish**
+- [x] **Qadam 5: Ro'yxat semantikasi uchun test qo'shish**
 
 `komponentlar/bloklar/bloklar.test.tsx` ga qo'shing:
 
@@ -1369,12 +1369,12 @@ describe('Qadamlar bloki semantikasi', () => {
 ```
 
 
-- [ ] **Qadam 6: O'tishini tasdiqlash**
+- [x] **Qadam 6: O'tishini tasdiqlash**
 
 Buyruq: `npm run lint && npm run typecheck && npx vitest run`
 Kutilgan: hammasi o'tadi.
 
-- [ ] **Qadam 7: Kommit**
+- [x] **Qadam 7: Kommit**
 
 ```bash
 git add sport/PasChizigi.tsx sport/PasChizigi.test.tsx \
@@ -1403,7 +1403,7 @@ MSG
 - Ishlatadi: `/maydon.webp` (2-vazifa), `Chiquvchi`, `Ketma`,
   `JarimaYoyi`.
 
-- [ ] **Qadam 1: Sekin yaqinlashish animatsiyasini CSS ga qo'shish**
+- [x] **Qadam 1: Sekin yaqinlashish animatsiyasini CSS ga qo'shish**
 
 `app/globals.css` oxiriga:
 
@@ -1433,7 +1433,7 @@ MSG
 }
 ```
 
-- [ ] **Qadam 2: `Sarlavha.tsx` ni qayta yozish**
+- [x] **Qadam 2: `Sarlavha.tsx` ni qayta yozish**
 
 ```tsx
 import Image from 'next/image';
@@ -1528,7 +1528,7 @@ export function Sarlavha({ lang }: { lang: Lang }) {
 }
 ```
 
-- [ ] **Qadam 3: Fon surati testini qo'shish**
+- [x] **Qadam 3: Fon surati testini qo'shish**
 
 `komponentlar/bloklar/bloklar.test.tsx` dagi `Sarlavha bloki`
 `describe` iga qo'shing:
@@ -1543,12 +1543,12 @@ export function Sarlavha({ lang }: { lang: Lang }) {
   });
 ```
 
-- [ ] **Qadam 4: O'tishini tasdiqlash**
+- [x] **Qadam 4: O'tishini tasdiqlash**
 
 Buyruq: `npm run lint && npm run typecheck && npx vitest run`
 Kutilgan: hammasi o'tadi.
 
-- [ ] **Qadam 5: Ko'z bilan tekshirish**
+- [x] **Qadam 5: Ko'z bilan tekshirish**
 
 ```bash
 npm run dev
@@ -1559,7 +1559,7 @@ npm run dev
 - Surat sekin yaqinlashadi
 - Kartochkalar ketma-ket chiqadi
 
-- [ ] **Qadam 6: Kommit**
+- [x] **Qadam 6: Kommit**
 
 ```bash
 git add komponentlar/bloklar/Sarlavha.tsx app/globals.css \
@@ -1597,7 +1597,7 @@ MSG
 elementlar `Chiquvchi` ga o'raladi. Grid/flex sinflari `Ketma` ning
 `className` iga ko'chadi — kartochkaning o'ziga emas.
 
-- [ ] **Qadam 1: Har blokni navbat bilan o'rash**
+- [x] **Qadam 1: Har blokni navbat bilan o'rash**
 
 Naqsh (Ishonch bloki misolida — boshqalari ham aynan shunday):
 
@@ -1619,17 +1619,17 @@ Naqsh (Ishonch bloki misolida — boshqalari ham aynan shunday):
 
 Import: `import { Ketma } from '@/harakat/Ketma';`
 
-- [ ] **Qadam 2: Har o'zgarishdan keyin testni yurgizish**
+- [x] **Qadam 2: Har o'zgarishdan keyin testni yurgizish**
 
 Buyruq: `npx vitest run komponentlar/bloklar/`
 Kutilgan: PASS. Yiqilsa — grid sinfi noto'g'ri joyga ko'chgan.
 
-- [ ] **Qadam 3: To'liq tekshiruv**
+- [x] **Qadam 3: To'liq tekshiruv**
 
 Buyruq: `npm run lint && npm run typecheck && npx vitest run && npm run build`
 Kutilgan: hammasi o'tadi.
 
-- [ ] **Qadam 4: Kommit**
+- [x] **Qadam 4: Kommit**
 
 ```bash
 git add komponentlar/bloklar/
@@ -1660,7 +1660,7 @@ MSG
 (50 000) aynan shu qiymat va uni **ishlatish kerak** — satrni
 tahlil qilish emas.
 
-- [ ] **Qadam 1: Yiqiladigan testni yozish**
+- [x] **Qadam 1: Yiqiladigan testni yozish**
 
 `komponentlar/bloklar/bloklar.test.tsx` ga qo'shing:
 
@@ -1678,14 +1678,14 @@ describe('Narx bloki sanagichi', () => {
 });
 ```
 
-- [ ] **Qadam 2: Yiqilishini tasdiqlash**
+- [x] **Qadam 2: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run komponentlar/bloklar/bloklar.test.tsx`
 Kutilgan: PASS — `data-testid` allaqachon bor. Bu test hozirgi
 holatni **qulflaydi**: keyingi qadamda `Sanagich` qo'yilganda ham
 buzilmasligi kerak.
 
-- [ ] **Qadam 3: `Narx.tsx` ning yuqori qismini almashtirish**
+- [x] **Qadam 3: `Narx.tsx` ning yuqori qismini almashtirish**
 
 ```tsx
       {/* Eng katta raqam — bitta stadion narxi. Paketlar pastda. */}
@@ -1714,7 +1714,7 @@ o'zgartirish kerak emas.
 Importlar: `Sanagich`, `MarkaziyDoira`, va `STADION_NARXI`
 (`@/lib/narx` dan — u allaqachon import qilingan).
 
-- [ ] **Qadam 4: Jadval qatorlarini ketma-ket qilish**
+- [x] **Qadam 4: Jadval qatorlarini ketma-ket qilish**
 
 `<tbody>` ichidagi qatorlarga tegilmaydi: `Ketma` `div` chizadi va
 `tbody` ichida `div` HTML ni buzadi. Buning o'rniga jadvalning
@@ -1725,12 +1725,12 @@ O'ZINI `Chiquvchi` ga o'rang:
         <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
 ```
 
-- [ ] **Qadam 5: O'tishini tasdiqlash**
+- [x] **Qadam 5: O'tishini tasdiqlash**
 
 Buyruq: `npm run lint && npm run typecheck && npx vitest run`
 Kutilgan: hammasi o'tadi, jumladan 1-qadamdagi test.
 
-- [ ] **Qadam 6: Kommit**
+- [x] **Qadam 6: Kommit**
 
 ```bash
 git add komponentlar/bloklar/Narx.tsx komponentlar/bloklar/bloklar.test.tsx
@@ -1762,7 +1762,7 @@ MSG
 - Ishlatadi: `Ketma`.
 - Beradi: `<SkrollFon>{children}</SkrollFon>` — `header` chizadi.
 
-- [ ] **Qadam 1: `SkrollFon` uchun yiqiladigan testni yozish**
+- [x] **Qadam 1: `SkrollFon` uchun yiqiladigan testni yozish**
 
 `harakat/SkrollFon.test.tsx`:
 
@@ -1794,12 +1794,12 @@ describe('SkrollFon', () => {
 });
 ```
 
-- [ ] **Qadam 2: Yiqilishini tasdiqlash**
+- [x] **Qadam 2: Yiqilishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/SkrollFon.test.tsx`
 Kutilgan: FAIL — `Failed to resolve import "./SkrollFon"`
 
-- [ ] **Qadam 3: `SkrollFon` ni yozish**
+- [x] **Qadam 3: `SkrollFon` ni yozish**
 
 ```tsx
 'use client';
@@ -1845,12 +1845,12 @@ export function SkrollFon({ children }: { children: ReactNode }) {
 }
 ```
 
-- [ ] **Qadam 4: O'tishini tasdiqlash**
+- [x] **Qadam 4: O'tishini tasdiqlash**
 
 Buyruq: `npx vitest run harakat/SkrollFon.test.tsx`
 Kutilgan: PASS (2 test)
 
-- [ ] **Qadam 5: `Panel.tsx` ni `SkrollFon` ga o'tkazish**
+- [x] **Qadam 5: `Panel.tsx` ni `SkrollFon` ga o'tkazish**
 
 Tashqi `<header>` ni `<SkrollFon>` ga almashtiring — ichidagi
 hamma narsa TEGILMAYDI:
@@ -1877,7 +1877,7 @@ Demo tugmasiga hover javobini qo'shing:
             className="rounded-tugma bg-brend px-4 py-1.5 text-sm font-medium text-white transition-transform duration-200 hover:-translate-y-0.5 hover:opacity-90"
 ```
 
-- [ ] **Qadam 6: Kartochkaga hover javobi berish**
+- [x] **Qadam 6: Kartochkaga hover javobi berish**
 
 `komponentlar/Kartochka.tsx`:
 
@@ -1891,7 +1891,7 @@ Demo tugmasiga hover javobini qo'shing:
 `height` va `width` ni ham qamrab olardi va telefonda
 sekinlashtirardi.
 
-- [ ] **Qadam 7: Demo formasi maydonlarini ketma-ket qilish**
+- [x] **Qadam 7: Demo formasi maydonlarini ketma-ket qilish**
 
 `DemoFormasi.tsx` allaqachon `'use client'`. Faqat ikkita
 o'zgarish, forma mantiqiga, honeypot ga va xato holatiga
@@ -1963,7 +1963,7 @@ almashganda sakrab chiqmasin:
 
 Importlar: `Ketma` va `Chiquvchi`.
 
-- [ ] **Qadam 8: Mavjud forma testlari o'tishini tasdiqlash**
+- [x] **Qadam 8: Mavjud forma testlari o'tishini tasdiqlash**
 
 Buyruq: `npx vitest run komponentlar/bloklar/DemoFormasi.test.tsx`
 Kutilgan: PASS.
@@ -1973,11 +1973,11 @@ Yiqilsa sabab deyarli har doim bitta: `Ketma` maydonlar orasiga
 tayansa, u endi topmaydi. Bunday holda testni rolga
 (`getByLabelText`) o'tkazing — DOM tuzilishiga emas.
 
-- [ ] **Qadam 9: To'liq tekshiruv**
+- [x] **Qadam 9: To'liq tekshiruv**
 
 Buyruq: `npm run lint && npm run typecheck && npx vitest run && npm run build`
 
-- [ ] **Qadam 10: Kommit**
+- [x] **Qadam 10: Kommit**
 
 ```bash
 git add harakat/SkrollFon.tsx harakat/SkrollFon.test.tsx \
@@ -2004,7 +2004,7 @@ MSG
 - O'zgartirish: `README.md`
 - O'zgartirish: `docs/plans/2026-09-09-harakat-va-sport.md` (jadval)
 
-- [ ] **Qadam 1: Bundle deltasini yakuniy o'lchash**
+- [x] **Qadam 1: Bundle deltasini yakuniy o'lchash**
 
 1-vazifadagi AYNAN SHU skriptni qayta yurgizing va natijani quyidagi
 "O'lchovlar" jadvaliga yozing.
@@ -2012,7 +2012,7 @@ MSG
 **Agar oldingi holatdan 15KB (gz) ortiq o'sgan bo'lsa:**
 foydalanuvchiga xabar bering va yengilroq variantni taklif qiling.
 
-- [ ] **Qadam 2: Playwright bilan toshib ketishni tekshirish**
+- [x] **Qadam 2: Playwright bilan toshib ketishni tekshirish**
 
 ```bash
 npm run build && npm run start &
@@ -2052,7 +2052,7 @@ process.exit(xato ? 1 : 0);
 Buyruq: `node /tmp/olcha.mjs`
 Kutilgan: oltita qatorning hammasi `OK`.
 
-- [ ] **Qadam 3: Ekran suratlarini ko'z bilan tekshirish**
+- [x] **Qadam 3: Ekran suratlarini ko'z bilan tekshirish**
 
 `/tmp/uz-390.png` va `/tmp/uz-1280.png` ni oching. Tasdiqlang:
 - Sarlavha matni surat ustida o'qiladi
@@ -2060,7 +2060,7 @@ Kutilgan: oltita qatorning hammasi `OK`.
 - Pas chizig'i qadamlar ro'yxatining chap tomonida
 - `50 000` orqasidagi doira raqamni bosib qo'ymagan
 
-- [ ] **Qadam 4: `README.md` ga bo'lim qo'shish**
+- [x] **Qadam 4: `README.md` ga bo'lim qo'shish**
 
 ```markdown
 ## Harakat tizimi
@@ -2083,13 +2083,13 @@ JS o'chirilgan brauzerda `app/layout.tsx` dagi `noscript` qoidasi
 kontentni ko'rsatadi.
 ```
 
-- [ ] **Qadam 5: Yakuniy to'liq tekshiruv**
+- [x] **Qadam 5: Yakuniy to'liq tekshiruv**
 
 ```bash
 npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-- [ ] **Qadam 6: Kommit**
+- [x] **Qadam 6: Kommit**
 
 ```bash
 git add README.md docs/plans/
@@ -2116,8 +2116,14 @@ Bazaviy qiymat 8dd58fd kommitidan alohida ish daraxtida o'lchandi.
 
 | O'lchov | Oldin | Keyin | Farq |
 |---|---|---|---|
-| `/uz` boshlang'ich JS (gzip) | 186.4 KB (190 905 b) | 197.7 KB (202 491 b) | **+11.3 KB** |
-| Dangasa bo'lak (gidratatsiyadan keyin) | — | 19.0 KB | — |
+| `/uz` boshlang'ich JS (gzip) | 186.4 KB (190 905 b) | 204.3 KB (209 186 b) | **+17.9 KB** |
+| Dangasa bo'lak (gidratatsiyadan keyin) | — | 17.6 KB | — |
+| `public/maydon.webp` | — | 164 KB (168 200 b) | — |
+
+**Chegara oshdi.** Reja 15 KB deb belgilagan edi, natija +17.9 KB.
+Kamaytirishga urinildi (4 ta `motion/react` importi olib tashlandi) —
+atigi 294 bayt tejaldi, chunki `LazyMotion` ning o'zi butun
+kutubxonani tortadi. Batafsil: `README.md`, "Bundle narxi".
 | `public/maydon.webp` | — | 164 KB (168 200 b) | — |
 
 ## Nima QILINMAYDI
