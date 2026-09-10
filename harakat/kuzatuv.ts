@@ -1,33 +1,48 @@
 'use client';
 
-import { useEffect, useState, type RefObject } from 'react';
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type RefObject,
+} from 'react';
+
+const SOROV = '(prefers-reduced-motion: reduce)';
+
+function obuna(qaytaOqi: () => void): () => void {
+  const soorov = window.matchMedia(SOROV);
+  soorov.addEventListener('change', qaytaOqi);
+  return () => soorov.removeEventListener('change', qaytaOqi);
+}
+
+function joriyHolat(): boolean {
+  return window.matchMedia(SOROV).matches;
+}
+
+/*
+ * Serverda `matchMedia` yo'q. `false` qaytariladi — ya'ni server
+ * animatsiyali variantni chizadi, gidratatsiyadan keyin esa haqiqiy
+ * qiymat qo'llanadi. Bu `noscript` qoidasi bilan mos: JS siz
+ * foydalanuvchi kontentni baribir ko'radi.
+ */
+function serverHolati(): boolean {
+  return false;
+}
 
 /**
  * `prefers-reduced-motion` sozlamasini kuzatadi.
  *
- * Nega o'zimizniki, `motion` nikisi emas: birinchidan, `motion/react`
- * dan import qilish butun kutubxonani boshlang'ich bo'lakka tortadi
- * (o'lchab tekshirildi). Ikkinchidan, `motion` bu qiymatni modul
+ * Nega o'zimizniki, `motion` nikisi emas: `motion` bu qiymatni modul
  * darajasida BIR MARTA o'qiydi va keyin yangilamaydi — buni
- * kutubxonaning o'zi TODO bilan tan olgan. Bu esa o'zgarishga javob
- * beradi.
+ * kutubxonaning o'zi TODO bilan tan olgan. Foydalanuvchi sozlamani
+ * sahifa ochilgandan keyin yoqsa, sahifa sezmasdi.
  *
- * Serverda va birinchi renderda `false`: shundagina server bilan
- * klient bir xil HTML chizadi va React ogohlantirmaydi.
+ * `useSyncExternalStore` — React da tashqi manbaga obuna bo'lishning
+ * standart yo'li. `useEffect` + `setState` ham ishlardi, lekin u
+ * ortiqcha render boshlaydi va linter haqli ravishda ogohlantiradi.
  */
 export function useHarakatKamaytirilgan(): boolean {
-  const [kamaytirilgan, setKamaytirilgan] = useState(false);
-
-  useEffect(() => {
-    const soorov = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setKamaytirilgan(soorov.matches);
-
-    const ozgardi = (e: MediaQueryListEvent) => setKamaytirilgan(e.matches);
-    soorov.addEventListener('change', ozgardi);
-    return () => soorov.removeEventListener('change', ozgardi);
-  }, []);
-
-  return kamaytirilgan;
+  return useSyncExternalStore(obuna, joriyHolat, serverHolati);
 }
 
 /**
