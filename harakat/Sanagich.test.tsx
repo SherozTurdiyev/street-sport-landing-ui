@@ -1,20 +1,31 @@
 import { render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Sanagich } from './Sanagich';
 
-const { kamaytirilgan } = vi.hoisted(() => ({
-  kamaytirilgan: { joriy: false },
-}));
-
-vi.mock('motion/react', async (aslini) => {
-  const asl = await aslini<typeof import('motion/react')>();
-  return { ...asl, useReducedMotion: () => kamaytirilgan.joriy };
-});
-
-const { Sanagich } = await import('./Sanagich');
+/*
+ * `useHarakatKamaytirilgan` o'zimizniki va `matchMedia` ni har
+ * komponentda effekt ichida o'qiydi, shuning uchun oddiy `spyOn`
+ * yetarli.
+ */
+function kamaytirilganHolat(yoqilgan: boolean): void {
+  vi.spyOn(globalThis, 'matchMedia').mockImplementation(
+    (query: string) =>
+      ({
+        matches: yoqilgan && query.includes('prefers-reduced-motion'),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }) as MediaQueryList,
+  );
+}
 
 describe('Sanagich', () => {
-  beforeEach(() => {
-    kamaytirilgan.joriy = false;
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   /*
@@ -28,7 +39,7 @@ describe('Sanagich', () => {
   });
 
   it('harakat kamaytirilganda ham raqam joyida', () => {
-    kamaytirilgan.joriy = true;
+    kamaytirilganHolat(true);
     render(<Sanagich son={50000} matn="50 000" />);
     expect(screen.getByText('50 000')).toBeInTheDocument();
   });

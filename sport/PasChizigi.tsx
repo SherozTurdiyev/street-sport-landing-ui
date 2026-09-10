@@ -1,7 +1,7 @@
 'use client';
 
-import { useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
+import { useHarakatKamaytirilgan } from '@/harakat/kuzatuv';
 import { EGRI, VAQT } from '@/harakat/vaqt';
 
 /**
@@ -14,7 +14,7 @@ import { EGRI, VAQT } from '@/harakat/vaqt';
  * kerak bo'lmaydi.
  */
 export function PasChizigi() {
-  const kamaytirilgan = useReducedMotion();
+  const kamaytirilgan = useHarakatKamaytirilgan();
 
   return (
     <svg

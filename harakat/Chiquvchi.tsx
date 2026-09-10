@@ -1,8 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
+import { useHarakatKamaytirilgan } from './kuzatuv';
 import { EGRI, MASOFA, VAQT } from './vaqt';
 
 /**
@@ -33,7 +33,7 @@ export function Chiquvchi({
    */
   rol?: 'listitem';
 }) {
-  const kamaytirilgan = useReducedMotion();
+  const kamaytirilgan = useHarakatKamaytirilgan();
 
   // Harakat kamaytirilgan bo'lsa animatsiya UMUMAN qurilmaydi:
   // element darhol o'z joyida turadi.

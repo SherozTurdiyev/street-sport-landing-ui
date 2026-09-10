@@ -1,30 +1,34 @@
 import { render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Chiquvchi } from './Chiquvchi';
 
 /*
- * `useReducedMotion` qiymatni MODUL darajasida bir marta o'qiydi
- * (`hasReducedMotionListener`) va keyin yangilamaydi — buni
- * kutubxonaning o'zi TODO bilan tan olgan. Shu sabab `matchMedia` ni
- * soxtalashtirish kech qoladi: birinchi render qiymatni qulflaydi.
+ * `useHarakatKamaytirilgan` o'zimizniki va `matchMedia` ni HAR
+ * komponentda effekt ichida o'qiydi. Shu sabab uni oddiy `spyOn`
+ * bilan boshqarish yetarli — modulni almashtirish kerak emas.
  *
- * Brauzerda bu to'g'ri ishlaydi (u yerda `matchMedia` haqiqiy).
- * Testda esa hook ning O'ZI almashtiriladi va biz o'z kodimiz
- * shu qiymatga qanday javob berishini sinaymiz.
+ * (`motion` ning o'z hooki bunday ishlamasdi: u qiymatni modul
+ * darajasida bir marta o'qib qulflab qo'yardi.)
  */
-const { kamaytirilgan } = vi.hoisted(() => ({
-  kamaytirilgan: { joriy: false },
-}));
-
-vi.mock('motion/react', async (aslini) => {
-  const asl = await aslini<typeof import('motion/react')>();
-  return { ...asl, useReducedMotion: () => kamaytirilgan.joriy };
-});
-
-const { Chiquvchi } = await import('./Chiquvchi');
+function kamaytirilganHolat(yoqilgan: boolean): void {
+  vi.spyOn(globalThis, 'matchMedia').mockImplementation(
+    (query: string) =>
+      ({
+        matches: yoqilgan && query.includes('prefers-reduced-motion'),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }) as MediaQueryList,
+  );
+}
 
 describe('Chiquvchi', () => {
-  beforeEach(() => {
-    kamaytirilgan.joriy = false;
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   it('bolalarini chizadi', () => {
@@ -52,7 +56,7 @@ describe('Chiquvchi', () => {
   });
 
   it('harakat kamaytirilganda siljish qo’llanmaydi', () => {
-    kamaytirilgan.joriy = true;
+    kamaytirilganHolat(true);
 
     const { container } = render(<Chiquvchi>matn</Chiquvchi>);
     const el = container.querySelector('[data-chiquvchi]') as HTMLElement;
@@ -61,11 +65,12 @@ describe('Chiquvchi', () => {
     // bo'lishi kerak — kutib turmasligi kerak.
     expect(el.style.opacity).not.toBe('0');
     expect(el.style.transform).toBe('');
-    // Bolasi ham joyida qoladi.
     expect(el).toHaveTextContent('matn');
   });
 
   it('harakat kamaytirilmaganda yashirin holatdan boshlanadi', () => {
+    kamaytirilganHolat(false);
+
     const { container } = render(<Chiquvchi>matn</Chiquvchi>);
     const el = container.querySelector('[data-chiquvchi]') as HTMLElement;
 

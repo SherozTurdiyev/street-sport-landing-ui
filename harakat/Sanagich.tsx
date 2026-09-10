@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'motion/react';
+import { useHarakatKamaytirilgan, useKorindi } from './kuzatuv';
 import { EGRI, VAQT } from './vaqt';
 
 /*
@@ -38,8 +38,8 @@ export function Sanagich({
   testId?: string;
 }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const kamaytirilgan = useReducedMotion();
-  const korindi = useInView(ref, { once: true, amount: 0.5 });
+  const kamaytirilgan = useHarakatKamaytirilgan();
+  const korindi = useKorindi(ref);
   const [joriy, setJoriy] = useState<number | null>(null);
 
   useEffect(() => {
