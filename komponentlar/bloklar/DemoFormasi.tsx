@@ -4,6 +4,8 @@ import { useState, type FormEvent } from 'react';
 import type { Lang } from '@/lib/til';
 import { kontent } from '@/content';
 import { ApiXatosi, demoYuborish } from '@/lib/api';
+import { Chiquvchi } from '@/harakat/Chiquvchi';
+import { Ketma } from '@/harakat/Ketma';
 import { Bolim } from '../Bolim';
 
 type Holat = 'boshlangich' | 'yuborilmoqda' | 'tayyor';
@@ -75,13 +77,15 @@ export function DemoFormasi({ lang }: { lang: Lang }) {
     return (
       <Bolim id="demo" sarlavha={t.sarlavha}>
         {/* `role="status"` — ekran o'quvchi natijani o'zi aytadi. */}
-        <div
-          role="status"
-          className="rounded-karta border border-chegara bg-fon-karta p-8 text-center"
-        >
-          <p className="text-lg font-semibold">{t.muvaffaqiyat}</p>
-          <p className="mt-2 text-matn-songan">{t.muvaffaqiyatIzoh}</p>
-        </div>
+        <Chiquvchi>
+          <div
+            role="status"
+            className="rounded-karta border border-chegara bg-fon-karta p-8 text-center"
+          >
+            <p className="text-lg font-semibold">{t.muvaffaqiyat}</p>
+            <p className="mt-2 text-matn-songan">{t.muvaffaqiyatIzoh}</p>
+          </div>
+        </Chiquvchi>
       </Bolim>
     );
   }
@@ -95,40 +99,47 @@ export function DemoFormasi({ lang }: { lang: Lang }) {
         noValidate
         className="max-w-2xl rounded-karta border border-chegara bg-fon-karta p-6"
       >
-        <Maydon
-          nom="fullName"
-          yorliq={t.ism.yorliq}
-          ozgaYozuv={t.ism.ozgaYozuv}
-          xato={xatolar.ism}
-          talab
-        />
-        <Maydon
-          nom="phone"
-          turi="tel"
-          yorliq={t.telefon.yorliq}
-          ozgaYozuv={t.telefon.ozgaYozuv}
-          xato={xatolar.telefon}
-          talab
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
+        {/*
+          Honeypot va yuborish tugmasi Ketma dan TASHQARIDA: honeypot
+          ekrandan tashqarida turadi va uni qobiqqa o'rash ortiqcha,
+          tugma esa forma pastida darhol ko'rinishi kerak.
+        */}
+        <Ketma>
           <Maydon
-            nom="venueCount"
-            turi="number"
-            yorliq={t.stadionSoni.yorliq}
-            ozgaYozuv={t.stadionSoni.ozgaYozuv}
+            nom="fullName"
+            yorliq={t.ism.yorliq}
+            ozgaYozuv={t.ism.ozgaYozuv}
+            xato={xatolar.ism}
+            talab
           />
           <Maydon
-            nom="city"
-            yorliq={t.shahar.yorliq}
-            ozgaYozuv={t.shahar.ozgaYozuv}
+            nom="phone"
+            turi="tel"
+            yorliq={t.telefon.yorliq}
+            ozgaYozuv={t.telefon.ozgaYozuv}
+            xato={xatolar.telefon}
+            talab
           />
-        </div>
-        <Maydon
-          nom="comment"
-          kopQatorli
-          yorliq={t.izohMaydoni.yorliq}
-          ozgaYozuv={t.izohMaydoni.ozgaYozuv}
-        />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Maydon
+              nom="venueCount"
+              turi="number"
+              yorliq={t.stadionSoni.yorliq}
+              ozgaYozuv={t.stadionSoni.ozgaYozuv}
+            />
+            <Maydon
+              nom="city"
+              yorliq={t.shahar.yorliq}
+              ozgaYozuv={t.shahar.ozgaYozuv}
+            />
+          </div>
+          <Maydon
+            nom="comment"
+            kopQatorli
+            yorliq={t.izohMaydoni.yorliq}
+            ozgaYozuv={t.izohMaydoni.ozgaYozuv}
+          />
+        </Ketma>
 
         {/*
           Honeypot. `display:none` ATAYLAB ishlatilmaydi — ko'p bot
