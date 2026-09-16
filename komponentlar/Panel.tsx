@@ -33,14 +33,22 @@ export function Panel({ lang }: { lang: Lang }) {
 
         <div className="ml-auto flex items-center gap-2">
           <TilAlmashtirgich lang={lang} />
+          <Link
+            href={`/${lang}/sorovnoma`}
+            className="rounded-tugma px-2 py-1.5 text-sm text-matn-songan transition-colors hover:text-matn sm:px-3"
+          >
+            {t.sorovnoma}
+          </Link>
           <a
             href={ADMINKA}
             className="hidden rounded-tugma border border-chegara px-3 py-1.5 text-sm text-matn-songan transition-colors hover:text-matn sm:block"
           >
             {t.kirish}
           </a>
+          {/* `#demo` yolg'iz bo'lsa, `/uz/sorovnoma` da hech qayerga
+              olib bormaydi — panel endi bir nechta sahifada. */}
           <a
-            href="#demo"
+            href={`/${lang}#demo`}
             className="rounded-tugma bg-brend px-4 py-1.5 text-sm font-medium text-white transition-transform duration-200 hover:-translate-y-0.5 hover:opacity-90"
           >
             {t.demoTugma}

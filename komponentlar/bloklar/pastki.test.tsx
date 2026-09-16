@@ -38,4 +38,18 @@ describe('Pastki', () => {
       0,
     );
   });
+
+  it.each(TILLAR)(
+    '%s: bo’lim havolalari boshqa sahifadan ham bosh sahifaga olib boradi',
+    (lang) => {
+      const t = kontent(lang).pastki;
+      render(<Pastki lang={lang} />);
+      for (const h of t.havolalar) {
+        expect(screen.getByRole('link', { name: h.yorliq })).toHaveAttribute(
+          'href',
+          `/${lang}${h.langar}`,
+        );
+      }
+    },
+  );
 });

@@ -57,7 +57,9 @@ export function Pastki({ lang }: { lang: Lang }) {
           <ul className="mt-3 space-y-2 text-sm text-matn-songan">
             {t.havolalar.map((h) => (
               <li key={h.langar}>
-                <a href={h.langar} className="hover:text-matn">
+                {/* Pastki qism so'rovnoma sahifasida ham turadi —
+                    yolg'iz langar u yerda ishlamaydi. */}
+                <a href={`/${lang}${h.langar}`} className="hover:text-matn">
                   {h.yorliq}
                 </a>
               </li>
