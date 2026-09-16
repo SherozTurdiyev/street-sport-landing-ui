@@ -10,6 +10,7 @@ export const uz: Kontent = {
   panel: {
     tavsif: 'Stadion boshqaruv tizimi',
     demoTugma: "Demo ko'rish",
+    sorovnoma: "So'rovnoma",
     kirish: 'Kirish',
     boshqaTilNomi: 'Русский',
   },
@@ -303,5 +304,39 @@ export const uz: Kontent = {
     maxfiylik:
       'Raqamingiz faqat shu murojaat uchun ishlatiladi va uchinchi ' +
       'shaxsga berilmaydi.',
+  },
+  sorovnoma: {
+    metaSarlavha: "So'rovnoma — StreetSport",
+    metaTavsif: "Fikringiz bizga muhim: bir necha daqiqalik so'rovnoma.",
+    yuklanmoqda: 'Yuklanmoqda…',
+    yoqSarlavha: "Hozircha faol so'rovnoma yo'q",
+    yoqIzoh:
+      "Keyinroq qayta kiring — yangi so'rovnoma shu sahifada paydo bo'ladi.",
+    boshSahifaga: 'Bosh sahifaga',
+    yuklashXato:
+      "So'rovnomani yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    qaytaUrinish: 'Qayta urinish',
+    ism: {
+      yorliq: 'Ismingiz',
+      ozgaYozuv: 'Alisher Karimov',
+      xato: 'Ismingizni kiriting (kamida 3 belgi).',
+    },
+    telefon: {
+      yorliq: 'Telefon raqami',
+      ozgaYozuv: '+998 90 123 45 67',
+      xato: "Raqamni to'liq kiriting. Namuna: +998 90 123 45 67",
+    },
+    kontaktIzoh: 'Har bir raqamdan bitta javob qabul qilinadi.',
+    majburiy: 'Bu savolga javob bering.',
+    ixtiyoriy: 'ixtiyoriy',
+    birNecha: 'Bir nechta variant tanlash mumkin',
+    bahoPast: 'Yomon',
+    bahoYuqori: "A'lo",
+    yuborish: 'Yuborish',
+    yuborilmoqda: 'Yuborilmoqda…',
+    rahmatSarlavha: 'Rahmat!',
+    rahmatIzoh: 'Javobingiz qabul qilindi.',
+    xato: "Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",
+    kopUrinish: "Juda ko'p urinish. Bir daqiqadan keyin urinib ko'ring.",
   },
 };

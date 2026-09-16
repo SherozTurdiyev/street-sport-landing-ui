@@ -58,6 +58,8 @@ export type Kontent = {
     /** Logotip yonidagi mahsulot nomi ostidagi qator. */
     tavsif: string;
     demoTugma: string;
+    /** Doimiy "So'rovnoma" bandi. */
+    sorovnoma: string;
     kirish: string;
     boshqaTilNomi: string;
   };
@@ -173,5 +175,29 @@ export type Kontent = {
     xato: string;
     kopUrinish: string;
     maxfiylik: string;
+  };
+  sorovnoma: {
+    metaSarlavha: string;
+    metaTavsif: string;
+    yuklanmoqda: string;
+    yoqSarlavha: string;
+    yoqIzoh: string;
+    boshSahifaga: string;
+    yuklashXato: string;
+    qaytaUrinish: string;
+    ism: Required<FormaMaydoni>;
+    telefon: Required<FormaMaydoni>;
+    kontaktIzoh: string;
+    majburiy: string;
+    ixtiyoriy: string;
+    birNecha: string;
+    bahoPast: string;
+    bahoYuqori: string;
+    yuborish: string;
+    yuborilmoqda: string;
+    rahmatSarlavha: string;
+    rahmatIzoh: string;
+    xato: string;
+    kopUrinish: string;
   };
 };
